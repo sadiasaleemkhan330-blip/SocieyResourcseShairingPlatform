@@ -1,0 +1,3504 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Society Resources Sharing Platform — What You Need Is All Here</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            powder: '#8db9f0',
+            lavender: '#e9e8f8',
+            periwinkle: '#5b8def',
+            ink: '#0f172a',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       CORE DESIGN TOKENS & AMBIENT MESH BACKGROUND
+       Palette: Powder Blue (#8db9f0) & Soft Lavender (#e9e8f8)
+       ========================================================================== */
+    :root {
+      --powder-blue: #8db9f0;
+      --soft-lavender: #e9e8f8;
+      --periwinkle: #5b8def;
+      --ink-primary: #0f172a;
+      --ink-secondary: #334155;
+      --glass-bg: rgba(255, 255, 255, 0.76);
+      --glass-border: rgba(255, 255, 255, 0.85);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--ink-primary);
+      background-color: #e9e8f8;
+      background-image:
+        radial-gradient(at 8% 10%, rgba(141, 185, 240, 0.58) 0px, transparent 52%),
+        radial-gradient(at 92% 14%, rgba(233, 232, 248, 0.95) 0px, transparent 55%),
+        radial-gradient(at 82% 78%, rgba(141, 185, 240, 0.45) 0px, transparent 52%),
+        radial-gradient(at 15% 85%, rgba(212, 210, 248, 0.85) 0px, transparent 55%),
+        linear-gradient(135deg, #e9e8f8 0%, #dce6fa 48%, #e9e8f8 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Frosted Glassmorphism Surfaces */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow:
+        0 18px 40px -15px rgba(79, 114, 179, 0.16),
+        0 4px 12px -2px rgba(15, 23, 42, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .glass-card-subtle {
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      box-shadow: 0 10px 28px -10px rgba(91, 141, 239, 0.14);
+    }
+
+    /* Premium Gradient CTA Button */
+    .btn-premium {
+      background: linear-gradient(135deg, #8db9f0 0%, #6395ec 50%, #9b96f5 100%);
+      background-size: 200% 200%;
+      color: #ffffff;
+      box-shadow:
+        0 14px 30px -8px rgba(91, 141, 239, 0.52),
+        0 4px 10px -2px rgba(141, 185, 240, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.65);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-premium::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 45%;
+      height: 200%;
+      background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.42) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: rotate(24deg);
+      transition: left 0.65s ease;
+    }
+
+    .btn-premium:hover {
+      background-position: 100% 50%;
+      transform: translateY(-3px) scale(1.02);
+      box-shadow:
+        0 20px 38px -8px rgba(91, 141, 239, 0.65),
+        0 8px 18px -4px rgba(141, 185, 240, 0.55),
+        inset 0 1px 1px rgba(255, 255, 255, 0.8);
+    }
+
+    .btn-premium:hover::after {
+      left: 135%;
+    }
+
+    .btn-premium:active {
+      transform: translateY(-1px) scale(0.99);
+    }
+
+    /* ==========================================================================
+       REALISTIC 3D LAPTOP SHOWCASE (CSS 3D Perspective + Preserve-3D Hover Physics)
+       ========================================================================== */
+    .laptop-stage {
+      perspective: 1200px;
+      transform-style: preserve-3d;
+      padding: 1.5rem 0.5rem 2.75rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .laptop-3d-wrapper {
+      width: 100%;
+      max-width: 530px;
+      transform-style: preserve-3d;
+      /* Resting angle: poised slightly in 3D space */
+      transform: rotateX(8deg) rotateY(15deg) rotateZ(-1.5deg) translateZ(0px) scale(1);
+      transition:
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+      position: relative;
+      will-change: transform;
+    }
+
+    /* Exact Hover State: Tilts toward user, pops out with translateZ, scales up & lifts with soft shadow */
+    .laptop-stage:hover .laptop-3d-wrapper {
+      transform: rotateX(2deg) rotateY(0deg) rotateZ(0deg) translateZ(56px) scale(1.065);
+    }
+
+    /* Diffused Ground Shadow beneath Laptop */
+    .laptop-floor-shadow {
+      position: absolute;
+      bottom: -26px;
+      left: 7%;
+      width: 86%;
+      height: 30px;
+      border-radius: 50%;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(30, 58, 110, 0.34) 0%,
+        rgba(91, 141, 239, 0.18) 48%,
+        rgba(141, 185, 240, 0) 76%
+      );
+      filter: blur(11px);
+      transform: translateZ(-40px) scale(0.94);
+      transition:
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.6s ease,
+        filter 0.6s ease;
+      pointer-events: none;
+    }
+
+    .laptop-stage:hover .laptop-floor-shadow {
+      transform: translateZ(-55px) translateY(14px) scale(1.12);
+      filter: blur(18px);
+      opacity: 0.92;
+    }
+
+    /* Laptop Upper Lid (Screen Assembly) */
+    .laptop-lid {
+      position: relative;
+      width: 90%;
+      margin: 0 auto;
+      aspect-ratio: 16 / 10.3;
+      border-radius: 16px 16px 4px 4px;
+      background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+      padding: 10px 10px 14px 10px;
+      border: 2px solid #cbd5e1;
+      box-shadow:
+        0 20px 45px -12px rgba(15, 23, 42, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      transform-style: preserve-3d;
+      transform-origin: bottom center;
+      transition: box-shadow 0.6s ease;
+    }
+
+    .laptop-stage:hover .laptop-lid {
+      box-shadow:
+        0 34px 68px -12px rgba(45, 85, 165, 0.38),
+        0 14px 28px -8px rgba(15, 23, 42, 0.25),
+        inset 0 1px 1px rgba(255, 255, 255, 0.5);
+    }
+
+    /* Webcam Notch & Lens */
+    .laptop-camera {
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background: #334155;
+      box-shadow: inset 0 0 1px #60a5fa;
+      z-index: 20;
+    }
+
+    /* High-DPI Display Screen */
+    .laptop-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(135deg, #e9e8f8 0%, #d8e6fb 55%, #e9e8f8 100%);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+    }
+
+    /* Glossy Screen Diagonal Reflection */
+    .laptop-screen-glare {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        118deg,
+        rgba(255, 255, 255, 0.28) 0%,
+        rgba(255, 255, 255, 0.08) 38%,
+        rgba(255, 255, 255, 0) 42%
+      );
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    /* Laptop Hinge */
+    .laptop-hinge {
+      width: 76%;
+      height: 6px;
+      margin: 0 auto;
+      background: linear-gradient(90deg, #64748b 0%, #cbd5e1 20%, #94a3b8 50%, #cbd5e1 80%, #64748b 100%);
+      border-radius: 0 0 3px 3px;
+    }
+
+    /* Laptop Aluminum Keyboard Deck */
+    .laptop-base-deck {
+      width: 100%;
+      height: 58px;
+      margin: -2px auto 0;
+      background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 75%, #94a3b8 100%);
+      border-radius: 6px 6px 14px 14px;
+      transform-origin: top center;
+      transform: rotateX(64deg);
+      padding: 6px 26px 8px;
+      box-shadow:
+        0 14px 24px -6px rgba(15, 23, 42, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    /* Recessed Chiclet Keyboard Grid */
+    .laptop-keyboard-well {
+      width: 100%;
+      height: 30px;
+      background: #1e293b;
+      border-radius: 4px;
+      padding: 3px;
+      display: grid;
+      grid-template-rows: repeat(4, 1fr);
+      gap: 2px;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.65);
+    }
+
+    .key-row {
+      display: grid;
+      grid-template-columns: repeat(14, 1fr);
+      gap: 2px;
+    }
+
+    .key-cap {
+      background: linear-gradient(180deg, #334155 0%, #0f172a 100%);
+      border-radius: 1.5px;
+      box-shadow: 0 0.5px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    /* Force Touch Trackpad */
+    .laptop-trackpad {
+      width: 28%;
+      height: 11px;
+      margin: 2px auto 0;
+      background: rgba(203, 213, 225, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.65);
+      border-radius: 3px;
+    }
+
+    /* Front Aluminum Unibody Lip + Thumb Notch */
+    .laptop-front-lip {
+      width: 97%;
+      height: 9px;
+      margin: -22px auto 0;
+      background: linear-gradient(90deg, #94a3b8 0%, #e2e8f0 18%, #f8fafc 50%, #e2e8f0 82%, #94a3b8 100%);
+      border-radius: 2px 2px 12px 12px;
+      box-shadow:
+        0 12px 24px -4px rgba(30, 58, 110, 0.25),
+        inset 0 -1px 2px rgba(71, 85, 105, 0.45);
+      position: relative;
+    }
+
+    .laptop-front-lip::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 56px;
+      height: 3.5px;
+      background: #94a3b8;
+      border-radius: 0 0 5px 5px;
+    }
+
+    /* ==========================================================================
+       HORIZONX.SO FLOATING ICON CARDS ANIMATION
+       ========================================================================== */
+    @keyframes floatLevitating {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-9px);
+      }
+    }
+
+    .horizon-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 20px 42px -14px rgba(91, 141, 239, 0.22),
+        0 6px 16px -4px rgba(15, 23, 42, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+      animation: floatLevitating 5.5s ease-in-out infinite;
+      transition:
+        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.3s ease;
+    }
+
+    .horizon-card:nth-child(1) { animation-delay: 0s; }
+    .horizon-card:nth-child(2) { animation-delay: 0.7s; }
+    .horizon-card:nth-child(3) { animation-delay: 1.4s; }
+    .horizon-card:nth-child(4) { animation-delay: 2.1s; }
+    .horizon-card:nth-child(5) { animation-delay: 2.8s; }
+
+    .horizon-card:hover {
+      animation-play-state: paused;
+      transform: translateY(-12px) scale(1.028);
+      border-color: rgba(141, 185, 240, 0.95);
+      box-shadow:
+        0 28px 54px -12px rgba(91, 141, 239, 0.36),
+        0 10px 24px -6px rgba(141, 185, 240, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    /* Smooth Modal Entrance */
+    @keyframes modalPopIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-animate {
+      animation: modalPopIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(233, 232, 248, 0.5);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(141, 185, 240, 0.75);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #5b8def;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#8db9f0]/40 selection:text-slate-900">
+
+  <!-- ========================================================================
+       PERSISTENT TOP NAVBAR
+       - Left: Brand Logo & "Society Resources Sharing Platform"
+       - Center: Home, Feedback, About Website
+       - Right Side Vertical Stack:
+         1. Notification Bell Icon (top)
+         2. Circular Profile/Admin Logo Avatar directly underneath (with Role Switch & Logout)
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 px-3 sm:px-6 pt-3">
+    <nav class="max-w-7xl mx-auto glass-panel rounded-2xl px-4 sm:px-6 py-3 flex items-start sm:items-center justify-between gap-3">
+      <!-- Left: Brand Identity -->
+      <a href="#top" onclick="navigateToLanding('top'); return false;" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#8db9f0] via-[#6d9ef2] to-[#9b95f5] p-0.5 shadow-md shadow-[#8db9f0]/40 group-hover:scale-105 transition-transform shrink-0">
+          <div class="w-full h-full bg-white/95 rounded-[14px] flex items-center justify-center">
+            <!-- Custom Community & Resource Sharing Emblem SVG -->
+            <svg class="w-6 h-6 text-[#4d7ee6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5L12 3l9 7.5" />
+              <path d="M5 9.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+              <circle cx="12" cy="13.5" r="2.2" fill="#8db9f0" stroke="#4d7ee6" />
+              <path d="M8.5 18c.6-1.6 2-2.5 3.5-2.5s2.9.9 3.5 2.5" />
+            </svg>
+          </div>
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-sm sm:text-lg tracking-tight text-slate-900 leading-tight block">
+            Society Resources Sharing Platform
+          </span>
+          <span id="navSubtitleBadge" class="text-[11px] font-medium text-slate-500 flex items-center gap-1.5 mt-0.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
+            <span id="navLocationText">Smart Community Network</span>
+          </span>
+        </div>
+      </a>
+
+      <!-- Center: Navigation Links -->
+      <div class="hidden md:flex items-center gap-1.5 bg-white/60 border border-white/80 rounded-full px-2 py-1.5 shadow-sm">
+        <button onclick="navigateToLanding('top')" class="px-4 py-1.5 rounded-full text-sm font-semibold text-slate-700 hover:text-slate-900 hover:bg-[#e9e8f8] transition">
+          Home
+        </button>
+        <button onclick="navigateToLanding('feedback-section')" class="px-4 py-1.5 rounded-full text-sm font-semibold text-slate-700 hover:text-slate-900 hover:bg-[#e9e8f8] transition">
+          Feedback
+        </button>
+        <button onclick="navigateToLanding('about-section')" class="px-4 py-1.5 rounded-full text-sm font-semibold text-slate-700 hover:text-slate-900 hover:bg-[#e9e8f8] transition">
+          About Website
+        </button>
+        <button id="navQuickDashboardBtn" onclick="openDashboard()" class="hidden px-4 py-1.5 rounded-full text-sm font-semibold bg-[#8db9f0]/30 text-slate-900 hover:bg-[#8db9f0]/50 transition">
+          Dashboard
+        </button>
+      </div>
+
+      <!-- Right Side Utility Stack:
+           1. Notification Icon (Top)
+           2. Profile / Admin Logo Avatar directly underneath (Bottom) -->
+      <div class="relative flex flex-col items-end gap-2 shrink-0">
+        <!-- Top Item: Notification Bell Button -->
+        <div class="relative">
+          <button
+            id="notifBellBtn"
+            onclick="toggleNotificationPopover(event)"
+            aria-label="Society Notifications"
+            title="Notifications"
+            class="w-10 h-10 rounded-xl bg-white/85 hover:bg-white border border-white shadow-sm flex items-center justify-center text-slate-700 hover:text-[#4d7ee6] transition relative"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
+            <span id="notifUnreadBadge" class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-gradient-to-r from-[#5b8def] to-[#8b7ff5] text-white text-[10px] font-bold flex items-center justify-center shadow">
+              3
+            </span>
+          </button>
+
+          <!-- Notification Popover -->
+          <div
+            id="notificationPopover"
+            class="hidden absolute right-0 mt-2 w-80 sm:w-96 glass-panel rounded-2xl p-4 shadow-2xl z-50 border border-white"
+          >
+            <div class="flex items-center justify-between pb-2.5 border-b border-slate-200/70">
+              <div>
+                <h4 class="font-display font-bold text-sm text-slate-900">Society Alerts</h4>
+                <p class="text-[11px] text-slate-500">Live updates from your community</p>
+              </div>
+              <button onclick="markAllNotificationsRead()" class="text-xs font-semibold text-[#4d7ee6] hover:underline">
+                Mark all read
+              </button>
+            </div>
+            <div id="notificationList" class="mt-2.5 space-y-2 max-h-64 overflow-y-auto pr-1">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Directly Underneath Notification Icon: Circular Profile / Admin Logo Avatar -->
+        <div class="relative">
+          <button
+            id="profileLogoBtn"
+            onclick="toggleProfileDropdown(event)"
+            aria-label="Account & Role Menu"
+            title="Account, Switch User & Logout"
+            class="flex items-center gap-2 pl-2 pr-1.5 py-1 rounded-full bg-white/90 hover:bg-white border border-white shadow-sm transition group"
+          >
+            <span id="rolePillLabel" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#e9e8f8] text-slate-800">
+              Society Admin
+            </span>
+            <div id="profileAvatarCircle" class="w-8 h-8 rounded-full bg-gradient-to-br from-[#8db9f0] to-[#6875f5] text-white font-display font-bold text-xs flex items-center justify-center shadow-inner ring-2 ring-white">
+              SA
+            </div>
+          </button>
+
+          <!-- Profile / Admin Logo Dropdown (Switch User & Logout) -->
+          <div
+            id="profileDropdownMenu"
+            class="hidden absolute right-0 mt-2 w-64 glass-panel rounded-2xl p-2.5 shadow-2xl z-50 border border-white"
+          >
+            <div class="px-3 py-2.5 rounded-xl bg-gradient-to-r from-[#8db9f0]/25 to-[#e9e8f8]/80 mb-2">
+              <p id="dropdownUserName" class="font-display font-bold text-sm text-slate-900 truncate">Society Admin</p>
+              <p id="dropdownUserRole" class="text-xs font-medium text-slate-600">Role: Society Admin</p>
+              <p id="dropdownUserLocation" class="text-[11px] text-slate-500 mt-0.5 truncate">Location: Block A, Society</p>
+            </div>
+
+            <button
+              onclick="switchUserRole()"
+              class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-xs font-semibold text-slate-800 hover:bg-[#8db9f0]/25 transition"
+            >
+              <span class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-[#4d7ee6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M16 3h5v5" />
+                  <path d="M4 20L21 3" />
+                  <path d="M21 16v5h-5" />
+                  <path d="M15 15l6 6" />
+                  <path d="M4 4l5 5" />
+                </svg>
+                <span id="switchRoleBtnText">Switch to Resident User</span>
+              </span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-white text-[#4d7ee6] font-bold">Switch</span>
+            </button>
+
+            <button
+              onclick="openDashboard(); closeAllPopovers();"
+              class="w-full flex items-center gap-2 px-3 py-2.5 rounded-xl text-left text-xs font-semibold text-slate-800 hover:bg-[#e9e8f8] transition mt-1"
+            >
+              <svg class="w-4 h-4 text-[#4d7ee6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              </svg>
+              <span>Open Feature Dashboard</span>
+            </button>
+
+            <div class="my-1.5 border-t border-slate-200/70"></div>
+
+            <button
+              onclick="handleLogout()"
+              class="w-full flex items-center gap-2 px-3 py-2.5 rounded-xl text-left text-xs font-bold text-rose-600 hover:bg-rose-50 transition"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                <polyline points="16 17 21 12 16 7" />
+                <line x1="21" y1="12" x2="9" y2="12" />
+              </svg>
+              <span>Logout (Return to First Page)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Quick Nav Strip -->
+    <div class="flex md:hidden justify-center gap-2 mt-2">
+      <button onclick="navigateToLanding('top')" class="px-3 py-1 rounded-full text-xs font-semibold glass-card-subtle text-slate-800">Home</button>
+      <button onclick="navigateToLanding('feedback-section')" class="px-3 py-1 rounded-full text-xs font-semibold glass-card-subtle text-slate-800">Feedback</button>
+      <button onclick="navigateToLanding('about-section')" class="px-3 py-1 rounded-full text-xs font-semibold glass-card-subtle text-slate-800">About Website</button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       VIEW 1: FIRST PAGE (LANDING PAGE)
+       ======================================================================== -->
+  <main id="landingView" class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-20">
+    <!-- HERO SECTION: Left 3D Laptop + Bold Headline, Punchline & Register Yourself CTA -->
+    <section id="top" class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center py-4 sm:py-10">
+      <!-- LEFT COLUMN: Realistic 3D Laptop Showing Live Preview of This Website -->
+      <div class="lg:col-span-6 order-1">
+        <div
+          id="laptop3DStage"
+          class="laptop-stage"
+          onmousemove="handleLaptopMouseMove(event)"
+          onmouseleave="resetLaptopTilt()"
+          onclick="openAuthModal('signup')"
+          title="Hover to inspect 3D showcase • Click to Register Yourself"
+        >
+          <div id="laptop3DWrapper" class="laptop-3d-wrapper">
+            <!-- Upper Lid & Glowing Screen -->
+            <div class="laptop-lid">
+              <div class="laptop-camera"></div>
+              <div class="laptop-screen">
+                <div class="laptop-screen-glare"></div>
+
+                <!-- Live Miniature Replica of the Society Resources Sharing Platform Front Page -->
+                <div class="w-full h-full p-2.5 sm:p-3.5 flex flex-col justify-between select-none">
+                  <!-- Mini Navbar inside Laptop Screen -->
+                  <div class="flex items-center justify-between bg-white/85 backdrop-blur rounded-lg px-2.5 py-1.5 shadow-sm border border-white">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-3.5 h-3.5 rounded bg-gradient-to-br from-[#8db9f0] to-[#6395ec] inline-block"></span>
+                      <span class="font-display font-extrabold text-[8px] sm:text-[9px] text-slate-900">
+                        Society Resources Sharing Platform
+                      </span>
+                    </div>
+                    <div class="flex items-center gap-1.5 text-[7px] font-semibold text-slate-600">
+                      <span>Home</span>
+                      <span>Feedback</span>
+                      <span>About</span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#8db9f0] inline-block"></span>
+                    </div>
+                  </div>
+
+                  <!-- Mini Hero Content inside Laptop Screen -->
+                  <div class="grid grid-cols-12 gap-2 items-center my-auto py-1">
+                    <div class="col-span-7 space-y-1.5">
+                      <span class="inline-block px-1.5 py-0.5 rounded-full bg-white/85 text-[7px] font-bold text-[#4d7ee6]">
+                        ● Verified Residential Hub
+                      </span>
+                      <div class="font-display font-extrabold text-[11px] sm:text-[13px] leading-tight text-slate-900">
+                        Society Resources Sharing Platform
+                      </div>
+                      <div class="text-[8px] sm:text-[9px] font-semibold text-slate-600">
+                        What you need is all here
+                      </div>
+                      <div class="pt-0.5 flex items-center gap-1.5">
+                        <span class="px-2.5 py-1 rounded-full bg-gradient-to-r from-[#8db9f0] to-[#6395ec] text-white font-bold text-[7.5px] shadow">
+                          Register Yourself
+                        </span>
+                        <span class="px-2 py-1 rounded-full bg-white/80 text-slate-700 font-semibold text-[7px]">
+                          Explore
+                        </span>
+                      </div>
+                    </div>
+
+                    <!-- Mini Floating Cards Preview inside Laptop Screen -->
+                    <div class="col-span-5 space-y-1.5">
+                      <div class="bg-white/85 rounded-lg p-1.5 shadow-sm border border-white flex items-center gap-1.5">
+                        <div class="w-5 h-5 rounded-md bg-[#8db9f0]/30 flex items-center justify-center text-[9px]">🛠️</div>
+                        <div>
+                          <div class="text-[7.5px] font-bold text-slate-900">Borrow Tools</div>
+                          <div class="text-[6.5px] text-slate-500">★★★★★ 4.9 Neighbors</div>
+                        </div>
+                      </div>
+                      <div class="bg-white/85 rounded-lg p-1.5 shadow-sm border border-white flex items-center gap-1.5">
+                        <div class="w-5 h-5 rounded-md bg-[#e9e8f8] flex items-center justify-center text-[9px]">⚡</div>
+                        <div>
+                          <div class="text-[7.5px] font-bold text-slate-900">Instant Booking</div>
+                          <div class="text-[6.5px] text-slate-500">Electrician • Plumber</div>
+                        </div>
+                      </div>
+                      <div class="bg-white/85 rounded-lg p-1.5 shadow-sm border border-white flex items-center gap-1.5">
+                        <div class="w-5 h-5 rounded-md bg-emerald-100 flex items-center justify-center text-[9px]">🧾</div>
+                        <div>
+                          <div class="text-[7.5px] font-bold text-slate-900">Society Bills</div>
+                          <div class="text-[6.5px] text-emerald-700 font-semibold">Transparent Ledger</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Mini Footer Bar inside Laptop Screen -->
+                  <div class="flex items-center justify-between bg-white/70 rounded-md px-2 py-1 text-[6.5px] text-slate-600">
+                    <span>Powder Blue & Lavender Edition</span>
+                    <span class="font-bold text-[#4d7ee6]">Live Interactive Preview</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Metallic Hinge -->
+            <div class="laptop-hinge"></div>
+
+            <!-- 3D Keyboard Base Deck -->
+            <div class="laptop-base-deck">
+              <div class="laptop-keyboard-well" aria-hidden="true">
+                <div class="key-row">
+                  <span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span>
+                </div>
+                <div class="key-row">
+                  <span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span>
+                </div>
+                <div class="key-row">
+                  <span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span>
+                </div>
+                <div class="key-row">
+                  <span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span><span class="key-cap col-span-6"></span><span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span><span class="key-cap"></span>
+                </div>
+              </div>
+              <div class="laptop-trackpad"></div>
+            </div>
+
+            <!-- Front Aluminum Lip -->
+            <div class="laptop-front-lip"></div>
+
+            <!-- Realistic Diffused Floor Shadow -->
+            <div class="laptop-floor-shadow"></div>
+          </div>
+        </div>
+        <p class="text-center text-xs font-medium text-slate-500 mt-1">
+          Hover over the 3D laptop to inspect the live platform preview
+        </p>
+      </div>
+
+      <!-- RIGHT COLUMN: Bold Heading, Punchline & Register Yourself Gradient Button -->
+      <div class="lg:col-span-6 order-2 space-y-6 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-card-subtle text-xs font-bold text-slate-700">
+          <span class="w-2 h-2 rounded-full bg-[#5b8def] animate-pulse"></span>
+          <span>Next-Gen Residential Community Ecosystem</span>
+        </div>
+
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.25rem] tracking-tight text-slate-900 leading-[1.12]">
+          Society Resources Sharing Platform
+        </h1>
+
+        <p class="font-display font-bold text-xl sm:text-2xl text-[#4675dc] tracking-tight">
+          What you need is all here
+        </p>
+
+        <p class="text-slate-600 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+          Borrow everyday tools from trusted neighbors, buy and sell pre-loved essentials, book verified electricians, plumbers, carpenters, house help & drivers, and track society bills — all in one serene workspace.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+          <!-- Primary Gradient Premium Button: Register Yourself -->
+          <button
+            onclick="openAuthModal('signup')"
+            class="btn-premium px-8 py-4 rounded-2xl font-display font-bold text-base sm:text-lg tracking-wide flex items-center gap-2.5 w-full sm:w-auto justify-center"
+          >
+            <span>Register Yourself</span>
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </button>
+
+          <!-- Secondary Quick Login / Dashboard Trigger -->
+          <button
+            id="heroSecondaryBtn"
+            onclick="openAuthModal('login')"
+            class="px-6 py-4 rounded-2xl glass-panel font-display font-bold text-sm sm:text-base text-slate-800 hover:bg-white transition flex items-center gap-2 w-full sm:w-auto justify-center"
+          >
+            <span>Login to Portal</span>
+          </button>
+        </div>
+
+        <!-- Quick Trust Metrics -->
+        <div class="grid grid-cols-3 gap-3 pt-4 max-w-lg mx-auto lg:mx-0">
+          <div class="glass-card-subtle rounded-2xl p-3 text-center">
+            <div class="font-display font-extrabold text-lg sm:text-xl text-slate-900">100%</div>
+            <div class="text-[11px] font-medium text-slate-600">NIC Verified</div>
+          </div>
+          <div class="glass-card-subtle rounded-2xl p-3 text-center">
+            <div class="font-display font-extrabold text-lg sm:text-xl text-slate-900">5-in-1</div>
+            <div class="text-[11px] font-medium text-slate-600">Smart Services</div>
+          </div>
+          <div class="glass-card-subtle rounded-2xl p-3 text-center">
+            <div class="font-display font-extrabold text-lg sm:text-xl text-slate-900">24/7</div>
+            <div class="text-[11px] font-medium text-slate-600">Society Support</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ADMIN FIRST-PAGE LIVE BOOKINGS MONITOR
+         Visible ONLY when active role is "Society Admin".
+         Hidden completely when switched to "Resident User" for strict privacy!
+         ====================================================================== -->
+    <section id="adminLandingBookingsSection" class="mt-8 glass-panel rounded-3xl p-5 sm:p-7 border border-white">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200/70">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#8db9f0]/25 text-[#3664c9] text-xs font-bold mb-1.5">
+            <span>🛡️ Society Admin Live Feed</span>
+          </div>
+          <h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">
+            Active Society Service Bookings
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Real-time overview of all electrician, plumber, carpenter, house help & driver bookings across the society.
+          </p>
+        </div>
+        <button
+          onclick="openDashboardFeature('booking')"
+          class="px-4 py-2.5 rounded-xl bg-white hover:bg-[#e9e8f8] text-slate-900 font-semibold text-xs sm:text-sm border border-slate-200/80 shadow-sm transition self-start sm:self-auto"
+        >
+          Manage All in Admin Portal →
+        </button>
+      </div>
+
+      <div id="adminLandingBookingsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-5">
+        <!-- Populated dynamically in JS for Society Admin -->
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ABOUT WEBSITE SECTION
+         ====================================================================== -->
+    <section id="about-section" class="mt-16 pt-4">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="px-3.5 py-1 rounded-full glass-card-subtle text-xs font-bold text-[#4675dc]">
+          About Website
+        </span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 mt-3">
+          Designed for Connected, Trusted Neighborhoods
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2">
+          Built with strict resident privacy, verified technician directories, and transparent society administration.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="glass-panel rounded-3xl p-6 hover:-translate-y-1 transition">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#8db9f0] to-[#6395ec] text-white flex items-center justify-center text-xl shadow-md mb-4">
+            🤝
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900">Neighbor Resource Sharing</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Borrow ladders, drills, event chairs, or sell pre-loved household goods safely with community star ratings.
+          </p>
+        </div>
+
+        <div class="glass-panel rounded-3xl p-6 hover:-translate-y-1 transition">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#9b95f5] to-[#6875f5] text-white flex items-center justify-center text-xl shadow-md mb-4">
+            🧰
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900">Verified Society Staff</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Book vetted electricians, plumbers, carpenters, house help, and drivers with transparent reviews and direct contact emails.
+          </p>
+        </div>
+
+        <div class="glass-panel rounded-3xl p-6 hover:-translate-y-1 transition">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#76b5f5] to-[#4d7ee6] text-white flex items-center justify-center text-xl shadow-md mb-4">
+            🔒
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900">Privacy-First Architecture</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Residents only see their own private bookings, bills, and profile records, while society admins manage society-wide operations cleanly.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         FEEDBACK SECTION
+         ====================================================================== -->
+    <section id="feedback-section" class="mt-16 pt-4">
+      <div class="glass-panel rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-3">
+          <span class="px-3.5 py-1 rounded-full bg-[#e9e8f8] text-xs font-bold text-[#4675dc]">
+            Community Feedback
+          </span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">
+            Help Us Improve Your Society Experience
+          </h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Share suggestions for new shared amenities, service categories, or platform enhancements. Every note goes directly to the Society Management Committee.
+          </p>
+          <div id="recentFeedbackWall" class="space-y-2.5 pt-3">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <form onsubmit="submitLandingFeedback(event)" class="lg:col-span-7 bg-white/75 rounded-2xl p-5 sm:p-6 border border-white space-y-4 shadow-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Your Name</label>
+              <input
+                id="fbNameInput"
+                type="text"
+                required
+                placeholder="e.g., Sarah Ahmed"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#8db9f0]"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Experience Rating</label>
+              <select
+                id="fbRatingInput"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#8db9f0]"
+              >
+                <option value="5">★★★★★ (5/5 — Exceptional)</option>
+                <option value="4">★★★★☆ (4/5 — Very Good)</option>
+                <option value="3">★★★☆☆ (3/5 — Good)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Your Feedback or Suggestion</label>
+            <textarea
+              id="fbMessageInput"
+              rows="3"
+              required
+              placeholder="Tell us what you love or what feature we should add next..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#8db9f0]"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn-premium px-6 py-3 rounded-xl font-display font-bold text-sm">
+            Send Community Feedback
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       VIEW 2: MAIN DASHBOARD & FEATURE PAGES (HORIZONX.SO FLOATING CARDS)
+       ======================================================================== -->
+  <section id="dashboardView" class="hidden max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-20">
+    <!-- Dashboard Top Context Bar -->
+    <div class="glass-panel rounded-2xl p-4 sm:px-6 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-3">
+        <button
+          onclick="returnToLandingPage()"
+          class="px-3.5 py-2 rounded-xl bg-white/90 hover:bg-white text-xs font-bold text-slate-700 border border-slate-200/80 shadow-sm transition flex items-center gap-1.5"
+        >
+          <span>← First Page</span>
+        </button>
+
+        <div class="h-5 w-px bg-slate-300/70 hidden sm:block"></div>
+
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-display font-extrabold text-base sm:text-lg text-slate-900" id="dashWelcomeTitle">
+              Welcome to Society Dashboard
+            </span>
+            <span id="dashRoleBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#8db9f0]/30 text-[#2d5cc2]">
+              Society Admin
+            </span>
+          </div>
+          <div class="flex items-center gap-2 text-xs text-slate-600 mt-0.5">
+            <span>📍 Location: <strong id="dashLocationBadge" class="text-slate-800">Block A, Jasmine Enclave</strong></span>
+            <button onclick="openLocationModal()" class="text-[#4d7ee6] font-semibold hover:underline">(Change)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Role Toggle Pill inside Dashboard -->
+      <div class="flex items-center gap-2">
+        <button
+          onclick="switchUserRole()"
+          class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#8db9f0]/30 to-[#e9e8f8] hover:from-[#8db9f0]/45 hover:to-[#e9e8f8] border border-white text-xs font-bold text-slate-800 shadow-sm transition flex items-center gap-2"
+        >
+          <span>🔄</span>
+          <span id="dashQuickSwitchLabel">Switch to Resident User</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         DASHBOARD HOME: 5 FLOATING ICON CARDS (HORIZONX.SO AESTHETIC)
+         1. Borrow
+         2. Sale
+         3. Booking (Electrician, Plumber, Carpenter, House Help, Driver)
+         4. Check Reviews & Members
+         5. Society Bills
+         ====================================================================== -->
+    <div id="dashboardCardsHub">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="px-3.5 py-1 rounded-full glass-card-subtle text-xs font-bold text-[#4675dc]">
+          Interactive Resource Modules
+        </span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 mt-2">
+          What You Need Is All Here
+        </h2>
+        <p class="text-sm text-slate-600 mt-1.5">
+          Select any floating module card below to borrow items, sell goods, book technicians, inspect reviews, or manage society bills.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 py-2">
+        <!-- Card 1: Borrow -->
+        <button
+          onclick="openDashboardFeature('borrow')"
+          class="horizon-card rounded-3xl p-6 text-left flex flex-col justify-between min-h-[250px] group focus:outline-none"
+        >
+          <div>
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#8db9f0] to-[#5b8def] p-0.5 shadow-lg shadow-[#8db9f0]/40 group-hover:scale-110 transition-transform">
+              <div class="w-full h-full rounded-[14px] bg-white/95 flex items-center justify-center">
+                <svg class="w-8 h-8 text-[#4d7ee6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 1l4 4-4 4" />
+                  <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+                  <path d="M7 23l-4-4 4-4" />
+                  <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="font-display font-extrabold text-xl text-slate-900 mt-5">Borrow</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Live neighbor chat & tool sharing with verified customer star ratings.
+            </p>
+          </div>
+          <div class="pt-4 flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-full bg-[#e9e8f8] text-[11px] font-bold text-[#4675dc]">
+              Live Chat
+            </span>
+            <span class="text-sm font-bold text-slate-800 group-hover:translate-x-1 transition-transform">→</span>
+          </div>
+        </button>
+
+        <!-- Card 2: Sale -->
+        <button
+          onclick="openDashboardFeature('sale')"
+          class="horizon-card rounded-3xl p-6 text-left flex flex-col justify-between min-h-[250px] group focus:outline-none"
+        >
+          <div>
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#9b95f5] to-[#6875f5] p-0.5 shadow-lg shadow-[#9b95f5]/40 group-hover:scale-110 transition-transform">
+              <div class="w-full h-full rounded-[14px] bg-white/95 flex items-center justify-center">
+                <svg class="w-8 h-8 text-[#6875f5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+                  <line x1="7" y1="7" x2="7.01" y2="7" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="font-display font-extrabold text-xl text-slate-900 mt-5">Sale</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Buy & sell household items with photo uploads and item descriptions.
+            </p>
+          </div>
+          <div class="pt-4 flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-full bg-[#e9e8f8] text-[11px] font-bold text-[#6875f5]">
+              Marketplace
+            </span>
+            <span class="text-sm font-bold text-slate-800 group-hover:translate-x-1 transition-transform">→</span>
+          </div>
+        </button>
+
+        <!-- Card 3: Booking -->
+        <button
+          onclick="openDashboardFeature('booking')"
+          class="horizon-card rounded-3xl p-6 text-left flex flex-col justify-between min-h-[250px] group focus:outline-none"
+        >
+          <div>
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#76b5f5] to-[#4d7ee6] p-0.5 shadow-lg shadow-[#76b5f5]/40 group-hover:scale-110 transition-transform">
+              <div class="w-full h-full rounded-[14px] bg-white/95 flex items-center justify-center">
+                <svg class="w-8 h-8 text-[#4d7ee6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                  <path d="M9 16l2 2 4-4" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="font-display font-extrabold text-xl text-slate-900 mt-5">Booking</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Electrician, Plumber, Carpenter, House Help & Driver with reviews.
+            </p>
+          </div>
+          <div class="pt-4 flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-full bg-[#e9e8f8] text-[11px] font-bold text-[#4d7ee6]">
+              5 Services
+            </span>
+            <span class="text-sm font-bold text-slate-800 group-hover:translate-x-1 transition-transform">→</span>
+          </div>
+        </button>
+
+        <!-- Card 4: Check Reviews -->
+        <button
+          onclick="openDashboardFeature('reviews')"
+          class="horizon-card rounded-3xl p-6 text-left flex flex-col justify-between min-h-[250px] group focus:outline-none"
+        >
+          <div>
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#8db9f0] to-[#9b95f5] p-0.5 shadow-lg shadow-[#8db9f0]/40 group-hover:scale-110 transition-transform">
+              <div class="w-full h-full rounded-[14px] bg-white/95 flex items-center justify-center">
+                <svg class="w-8 h-8 text-amber-500" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="font-display font-extrabold text-xl text-slate-900 mt-5">Check Reviews</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Member accounts, new joiners & verified service provider ratings.
+            </p>
+          </div>
+          <div class="pt-4 flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-full bg-amber-50 text-[11px] font-bold text-amber-700">
+              Trust & Ratings
+            </span>
+            <span class="text-sm font-bold text-slate-800 group-hover:translate-x-1 transition-transform">→</span>
+          </div>
+        </button>
+
+        <!-- Card 5: Society Bills -->
+        <button
+          onclick="openDashboardFeature('bills')"
+          class="horizon-card rounded-3xl p-6 text-left flex flex-col justify-between min-h-[250px] group focus:outline-none"
+        >
+          <div>
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#5b8def] to-[#4675dc] p-0.5 shadow-lg shadow-[#5b8def]/40 group-hover:scale-110 transition-transform">
+              <div class="w-full h-full rounded-[14px] bg-white/95 flex items-center justify-center">
+                <svg class="w-8 h-8 text-[#4675dc]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                  <polyline points="10 9 9 9 8 9" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="font-display font-extrabold text-xl text-slate-900 mt-5">Society Bills</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Maintenance & utility billing ledger with paid/unpaid tracking.
+            </p>
+          </div>
+          <div class="pt-4 flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-[11px] font-bold text-emerald-700">
+              Billing Ledger
+            </span>
+            <span class="text-sm font-bold text-slate-800 group-hover:translate-x-1 transition-transform">→</span>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         FEATURE DETAIL SUB-VIEW CONTAINER (Back to Dashboard + Feature Tabs)
+         ====================================================================== -->
+    <div id="featureSubView" class="hidden space-y-6">
+      <!-- Navigation Bar for Feature Pages -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button
+          onclick="backToDashboardHub()"
+          class="px-4 py-2.5 rounded-xl glass-panel hover:bg-white font-display font-bold text-xs sm:text-sm text-slate-900 flex items-center gap-2 transition"
+        >
+          <span>← Back to Floating Cards</span>
+        </button>
+
+        <div class="flex flex-wrap items-center gap-1.5 bg-white/75 p-1.5 rounded-2xl border border-white">
+          <button onclick="openDashboardFeature('borrow')" data-tab="borrow" class="feature-nav-pill px-3.5 py-1.5 rounded-xl text-xs font-bold transition">Borrow</button>
+          <button onclick="openDashboardFeature('sale')" data-tab="sale" class="feature-nav-pill px-3.5 py-1.5 rounded-xl text-xs font-bold transition">Sale</button>
+          <button onclick="openDashboardFeature('booking')" data-tab="booking" class="feature-nav-pill px-3.5 py-1.5 rounded-xl text-xs font-bold transition">Booking</button>
+          <button onclick="openDashboardFeature('reviews')" data-tab="reviews" class="feature-nav-pill px-3.5 py-1.5 rounded-xl text-xs font-bold transition">Check Reviews</button>
+          <button onclick="openDashboardFeature('bills')" data-tab="bills" class="feature-nav-pill px-3.5 py-1.5 rounded-xl text-xs font-bold transition">Society Bills</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Feature Page Content Mount Point -->
+      <div id="featureDynamicContent"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       MODAL 1: AUTHENTICATION MODAL (LOGIN & SIGN UP)
+       Triggered when user clicks "Register Yourself" or "Login to Portal"
+       ======================================================================== -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-md">
+    <div class="glass-panel rounded-3xl w-full max-w-lg p-6 sm:p-8 modal-animate relative max-h-[92vh] overflow-y-auto">
+      <button
+        onclick="closeAuthModal()"
+        aria-label="Close modal"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/80 hover:bg-white flex items-center justify-center text-slate-600 font-bold shadow-sm"
+      >
+        ✕
+      </button>
+
+      <!-- Auth Tabs -->
+      <div class="flex items-center gap-2 bg-[#e9e8f8] p-1.5 rounded-2xl mb-6">
+        <button
+          id="tabLoginBtn"
+          onclick="switchAuthTab('login')"
+          class="flex-1 py-2.5 rounded-xl font-display font-bold text-sm transition"
+        >
+          Login
+        </button>
+        <button
+          id="tabSignupBtn"
+          onclick="switchAuthTab('signup')"
+          class="flex-1 py-2.5 rounded-xl font-display font-bold text-sm transition"
+        >
+          Sign Up
+        </button>
+      </div>
+
+      <!-- LOGIN FORM (Email & Password) -->
+      <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+        <div>
+          <h3 class="font-display font-extrabold text-xl text-slate-900">Welcome Back</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Sign in with your society email and password.</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Email Address</label>
+          <input
+            id="loginEmail"
+            type="email"
+            required
+            placeholder="resident@society.com"
+            class="w-full px-4 py-3 rounded-xl bg-white/90 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#8db9f0]"
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+          <input
+            id="loginPassword"
+            type="password"
+            required
+            placeholder="••••••••"
+            class="w-full px-4 py-3 rounded-xl bg-white/90 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#8db9f0]"
+          />
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <button
+            type="button"
+            onclick="fillDemoCredentials('resident')"
+            class="text-xs font-semibold text-[#4675dc] hover:underline"
+          >
+            Fill Demo Resident
+          </button>
+          <button
+            type="button"
+            onclick="fillDemoCredentials('admin')"
+            class="text-xs font-semibold text-indigo-600 hover:underline"
+          >
+            Fill Demo Admin
+          </button>
+        </div>
+
+        <button type="submit" class="btn-premium w-full py-3.5 rounded-xl font-display font-bold text-sm">
+          Login & Continue →
+        </button>
+      </form>
+
+      <!-- SIGN UP FORM (Name, Email, NIC Number, House Address, Password, Confirm Password) -->
+      <form id="signupForm" onsubmit="handleSignupSubmit(event)" class="hidden space-y-3.5">
+        <div>
+          <h3 class="font-display font-extrabold text-xl text-slate-900">Create Resident Account</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Register with your NIC & house address to join the platform.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Name of Person</label>
+            <input
+              id="signupName"
+              type="text"
+              required
+              placeholder="e.g., Ayesha Khan"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#8db9f0]"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Email Address</label>
+            <input
+              id="signupEmail"
+              type="email"
+              required
+              placeholder="ayesha@example.com"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#8db9f0]"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">NIC Number</label>
+            <input
+              id="signupNic"
+              type="text"
+              required
+              placeholder="42101-1234567-1"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#8db9f0]"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">House Address</label>
+            <input
+              id="signupAddress"
+              type="text"
+              required
+              placeholder="House 14-B, Block D"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#8db9f0]"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+            <input
+              id="signupPassword"
+              type="password"
+              required
+              placeholder="Min 6 characters"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#8db9f0]"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Confirm Password</label>
+            <input
+              id="signupConfirmPassword"
+              type="password"
+              required
+              placeholder="Re-enter password"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#8db9f0]"
+            />
+          </div>
+        </div>
+
+        <p id="signupErrorMsg" class="hidden text-xs font-bold text-rose-600 bg-rose-50 px-3 py-2 rounded-xl"></p>
+
+        <button type="submit" class="btn-premium w-full py-3.5 rounded-xl font-display font-bold text-sm">
+          Register Account & Continue →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: ENTER YOUR LOCATION POPUP
+       Triggered immediately upon Login or Sign Up completion
+       ======================================================================== -->
+  <div id="locationModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-md">
+    <div class="glass-panel rounded-3xl w-full max-w-md p-6 sm:p-8 modal-animate relative">
+      <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#8db9f0] to-[#6395ec] text-white flex items-center justify-center text-2xl shadow-lg mb-4">
+        📍
+      </div>
+      <h3 class="font-display font-extrabold text-2xl text-slate-900">Enter Your Location</h3>
+      <p class="text-xs sm:text-sm text-slate-600 mt-1">
+        Confirm your Society Sector or Block so we can connect you with nearby neighbors and local staff.
+      </p>
+
+      <form onsubmit="handleLocationSubmit(event)" class="mt-5 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Society / Sector / Block</label>
+          <input
+            id="locationInputField"
+            type="text"
+            required
+            placeholder="e.g., Block D, Lavender Heights Society"
+            class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#8db9f0]"
+          />
+        </div>
+
+        <div>
+          <span class="block text-[11px] font-bold text-slate-500 mb-2">Quick Select Society Sector:</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="selectPresetLocation('Block A - Jasmine Enclave')" class="px-3 py-1.5 rounded-full bg-white/90 hover:bg-[#8db9f0]/30 text-xs font-semibold text-slate-700 border border-slate-200 transition">
+              Block A - Jasmine Enclave
+            </button>
+            <button type="button" onclick="selectPresetLocation('Block B - Sapphire Residency')" class="px-3 py-1.5 rounded-full bg-white/90 hover:bg-[#8db9f0]/30 text-xs font-semibold text-slate-700 border border-slate-200 transition">
+              Block B - Sapphire Residency
+            </button>
+            <button type="button" onclick="selectPresetLocation('Block D - Lavender Heights')" class="px-3 py-1.5 rounded-full bg-white/90 hover:bg-[#8db9f0]/30 text-xs font-semibold text-slate-700 border border-slate-200 transition">
+              Block D - Lavender Heights
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-premium w-full py-3.5 rounded-xl font-display font-bold text-sm">
+          Enter Society Dashboard →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 3: SERVICE BOOKING MODAL
+       ======================================================================== -->
+  <div id="bookingModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-md">
+    <div class="glass-panel rounded-3xl w-full max-w-md p-6 sm:p-7 modal-animate relative">
+      <button
+        onclick="closeBookingModal()"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/80 hover:bg-white flex items-center justify-center text-slate-600 font-bold"
+      >
+        ✕
+      </button>
+
+      <span id="bookingModalCategoryBadge" class="px-3 py-1 rounded-full bg-[#e9e8f8] text-xs font-bold text-[#4675dc]">
+        Electrician
+      </span>
+      <h3 id="bookingModalProviderName" class="font-display font-extrabold text-xl text-slate-900 mt-2">
+        Book Specialist
+      </h3>
+      <p id="bookingModalProviderEmail" class="text-xs text-slate-500 mt-0.5">specialist@society.com</p>
+
+      <form onsubmit="submitServiceBooking(event)" class="mt-4 space-y-3.5">
+        <input type="hidden" id="bookingProviderId" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Preferred Date</label>
+            <input
+              id="bookingDateInput"
+              type="date"
+              required
+              class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Time Slot</label>
+            <select id="bookingTimeInput" class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm">
+              <option>10:00 AM - 12:00 PM</option>
+              <option>02:00 PM - 04:00 PM</option>
+              <option>05:00 PM - 07:00 PM</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Task Description</label>
+          <input
+            id="bookingNotesInput"
+            type="text"
+            required
+            placeholder="e.g., UPS inverter wiring check / kitchen sink tap repair"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm"
+          />
+        </div>
+
+        <button type="submit" class="btn-premium w-full py-3 rounded-xl font-display font-bold text-sm">
+          Confirm Booking
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       CUSTOM TOAST NOTIFICATION BANNER (Replaces alert() cleanly)
+       ======================================================================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm pointer-events-none"></div>
+
+  <!-- ========================================================================
+       APPLICATION STATE, SEED DATA & INTERACTIVE LOGIC
+       ======================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. CENTRALIZED APPLICATION STATE
+    // =========================================================================
+    const appState = {
+      isAuthenticated: false,
+      // Default role on initial view is 'admin' so Admin features & Switch User demo are immediately testable,
+      // and switching to 'user' enforces strict Resident User privacy rules.
+      role: 'admin', // 'admin' | 'user'
+      currentView: 'landing', // 'landing' | 'dashboard'
+      activeFeature: 'borrow', // 'borrow' | 'sale' | 'booking' | 'reviews' | 'bills'
+      activeBookingFilter: 'All',
+      activeBillFilter: 'All',
+      activeSaleFilter: 'All',
+      salePreviewImageDataUrl: '',
+
+      currentUser: {
+        id: 'u-current',
+        name: 'Zainab Tariq',
+        email: 'zainab.tariq@society.com',
+        nic: '42101-8834912-4',
+        address: 'House 22-A, Block D',
+        location: 'Block D - Lavender Heights',
+        rating: 4.9,
+        isNew: false,
+      },
+
+      notifications: [
+        {
+          id: 'n1',
+          title: 'Cordless Drill Available to Borrow',
+          desc: 'Hamza Siddiqui listed a Bosch 18V Drill in Block B.',
+          time: '5m ago',
+          unread: true,
+        },
+        {
+          id: 'n2',
+          title: 'Electrician Booking Confirmed',
+          desc: 'Tariq Mahmood accepted a 2:00 PM maintenance slot.',
+          time: '24m ago',
+          unread: true,
+        },
+        {
+          id: 'n3',
+          title: 'Monthly Society Bill Notice',
+          desc: 'November maintenance & security ledger is updated.',
+          time: '2h ago',
+          unread: true,
+        },
+      ],
+
+      // Registered Members (Admin sees all details + NEW badges; Resident User sees ONLY own profile)
+      members: [
+        {
+          id: 'u-current',
+          name: 'Zainab Tariq',
+          email: 'zainab.tariq@society.com',
+          nic: '42101-8834912-4',
+          address: 'House 22-A, Block D',
+          joinedDate: '2026-08-14',
+          isNew: false,
+          rating: 4.9,
+          reviewCount: 12,
+        },
+        {
+          id: 'u-2',
+          name: 'Hamza Siddiqui',
+          email: 'hamza.s@society.com',
+          nic: '42201-5541209-7',
+          address: 'House 08-C, Block B',
+          joinedDate: '2026-11-15',
+          isNew: true,
+          rating: 4.9,
+          reviewCount: 8,
+        },
+        {
+          id: 'u-3',
+          name: 'Dr. Maira Farooq',
+          email: 'maira.farooq@society.com',
+          nic: '42101-9920144-2',
+          address: 'House 41-A, Block A',
+          joinedDate: '2026-11-16',
+          isNew: true,
+          rating: 5.0,
+          reviewCount: 15,
+        },
+        {
+          id: 'u-4',
+          name: 'Usman Ghani',
+          email: 'usman.ghani@society.com',
+          nic: '42301-3348711-9',
+          address: 'House 19-B, Block C',
+          joinedDate: '2026-05-02',
+          isNew: false,
+          rating: 4.7,
+          reviewCount: 6,
+        },
+        {
+          id: 'u-5',
+          name: 'Hina Pervez',
+          email: 'hina.pervez@society.com',
+          nic: '42101-7712093-6',
+          address: 'House 03-D, Block A',
+          joinedDate: '2026-11-14',
+          isNew: true,
+          rating: 4.8,
+          reviewCount: 9,
+        },
+      ],
+
+      // Borrow Chat & Shared Items (Every customer name has golden stars)
+      borrowMessages: [
+        {
+          id: 'b1',
+          userId: 'u-2',
+          senderName: 'Hamza Siddiqui',
+          senderStars: 4.9,
+          senderAddress: 'House 08-C, Block B',
+          senderNic: '42201-5541209-7',
+          itemTag: 'Bosch 18V Cordless Drill',
+          status: 'Available',
+          message: 'Hi neighbors! My Bosch cordless drill with full masonry bit set is free this weekend if anyone is hanging frames or shelves.',
+          time: '10:15 AM',
+        },
+        {
+          id: 'b2',
+          userId: 'u-3',
+          senderName: 'Dr. Maira Farooq',
+          senderStars: 5.0,
+          senderAddress: 'House 41-A, Block A',
+          senderNic: '42101-9920144-2',
+          itemTag: '12ft Aluminum Extension Ladder',
+          status: 'Borrowed',
+          message: 'Thank you Usman for lending the 12ft folding ladder! Returning it cleaned by 5 PM today.',
+          time: '11:02 AM',
+        },
+        {
+          id: 'b3',
+          userId: 'u-4',
+          senderName: 'Usman Ghani',
+          senderStars: 4.7,
+          senderAddress: 'House 19-B, Block C',
+          senderNic: '42301-3348711-9',
+          itemTag: 'Karcher High-Pressure Washer',
+          status: 'Available',
+          message: 'Anyone washing their driveway or car today? My pressure washer is available to borrow till evening.',
+          time: '12:40 PM',
+        },
+        {
+          id: 'b4',
+          userId: 'u-5',
+          senderName: 'Hina Pervez',
+          senderStars: 4.8,
+          senderAddress: 'House 03-D, Block A',
+          senderNic: '42101-7712093-6',
+          itemTag: '10x Event Folding Chairs',
+          status: 'Available',
+          message: 'Hosting a family dinner? Have 10 cushioned folding chairs ready to borrow for free.',
+          time: '01:25 PM',
+        },
+      ],
+
+      // Sale Things Marketplace Items
+      saleItems: [
+        {
+          id: 's1',
+          sellerId: 'u-2',
+          sellerName: 'Hamza Siddiqui',
+          sellerStars: 4.9,
+          sellerAddress: 'House 08-C, Block B',
+          title: 'Ergonomic Mesh Study Chair',
+          price: 'Rs. 14,500',
+          category: 'Furniture',
+          condition: 'Like New',
+          description: 'Lumbar support breathable mesh office/study chair, used for 4 months, zero scratches.',
+          imageUrl: '',
+          accentGradient: 'from-[#8db9f0] to-[#5b8def]',
+          emoji: '🪑',
+        },
+        {
+          id: 's2',
+          sellerId: 'u-3',
+          sellerName: 'Dr. Maira Farooq',
+          sellerStars: 5.0,
+          sellerAddress: 'House 41-A, Block A',
+          title: 'Philips Air Fryer XL (4.1L)',
+          price: 'Rs. 19,000',
+          category: 'Appliances',
+          condition: 'Gently Used',
+          description: 'Digital touch Rapid Air fryer with original box and recipe booklet. Works flawlessly.',
+          imageUrl: '',
+          accentGradient: 'from-[#9b95f5] to-[#6875f5]',
+          emoji: '🍳',
+        },
+        {
+          id: 's3',
+          sellerId: 'u-current',
+          sellerName: 'Zainab Tariq',
+          sellerStars: 4.9,
+          sellerAddress: 'House 22-A, Block D',
+          title: 'Kids 20" Alloy Mountain Bike',
+          price: 'Rs. 16,800',
+          category: 'Sports & Kids',
+          condition: 'Like New',
+          description: 'Lightweight aluminum frame bicycle with dual disc brakes and adjustable seat.',
+          imageUrl: '',
+          accentGradient: 'from-[#76b5f5] to-[#4d7ee6]',
+          emoji: '🚲',
+        },
+        {
+          id: 's4',
+          sellerId: 'u-5',
+          sellerName: 'Hina Pervez',
+          sellerStars: 4.8,
+          sellerAddress: 'House 03-D, Block A',
+          title: 'Solid Oak Coffee Table',
+          price: 'Rs. 12,000',
+          category: 'Furniture',
+          condition: 'Gently Used',
+          description: 'Minimalist Scandinavian oak center table with lower magazine shelf.',
+          imageUrl: '',
+          accentGradient: 'from-[#8db9f0] to-[#9b95f5]',
+          emoji: '🛋️',
+        },
+      ],
+
+      // Verified Service Providers (Public Name, Specialty, Email & Reviews for BOTH Admin and Resident Users)
+      serviceProviders: [
+        {
+          id: 'sp1',
+          name: 'Tariq Mahmood',
+          category: 'Electrician',
+          email: 'tariq.electrician@society.com',
+          experience: '11 Years Exp.',
+          rating: 4.9,
+          reviewsCount: 64,
+          available: true,
+          latestReview: 'Fixed our main distribution breaker and UPS inverter cleanly within 30 minutes.',
+        },
+        {
+          id: 'sp2',
+          name: 'Kamran Siddiqui',
+          category: 'Plumber',
+          email: 'kamran.plumber@society.com',
+          experience: '9 Years Exp.',
+          rating: 4.8,
+          reviewsCount: 51,
+          available: true,
+          latestReview: 'Replaced concealed bathroom mixer valve with zero tile damage. Very punctual.',
+        },
+        {
+          id: 'sp3',
+          name: 'Bilal Ahmed',
+          category: 'Carpenter',
+          email: 'bilal.carpenter@society.com',
+          experience: '14 Years Exp.',
+          rating: 4.9,
+          reviewsCount: 47,
+          available: true,
+          latestReview: 'Repaired hydraulic kitchen cabinets and aligned main oak door smoothly.',
+        },
+        {
+          id: 'sp4',
+          name: 'Ayesha Bibi',
+          category: 'House Help',
+          email: 'ayesha.househelp@society.com',
+          experience: '7 Years Exp.',
+          rating: 5.0,
+          reviewsCount: 72,
+          available: true,
+          latestReview: 'Extremely thorough, trustworthy, and verified by society security office.',
+        },
+        {
+          id: 'sp5',
+          name: 'Nadeem Akhtar',
+          category: 'Driver',
+          email: 'nadeem.driver@society.com',
+          experience: '12 Years Exp.',
+          rating: 4.9,
+          reviewsCount: 58,
+          available: true,
+          latestReview: 'Safe, polite, and always arrives 10 minutes early for airport and school runs.',
+        },
+      ],
+
+      // Active & Historical Bookings
+      // Admin sees ALL bookings (on First Page & Booking Page); Resident User sees ONLY their own bookings!
+      bookings: [
+        {
+          id: 'bk-101',
+          userId: 'u-current',
+          residentName: 'Zainab Tariq',
+          residentAddress: 'House 22-A, Block D',
+          providerId: 'sp1',
+          providerName: 'Tariq Mahmood',
+          category: 'Electrician',
+          date: '2026-11-16',
+          time: '02:00 PM - 04:00 PM',
+          notes: 'Smart doorbell & lounge LED dimmer installation',
+          status: 'In Progress',
+        },
+        {
+          id: 'bk-102',
+          userId: 'u-2',
+          residentName: 'Hamza Siddiqui',
+          residentAddress: 'House 08-C, Block B',
+          providerId: 'sp2',
+          providerName: 'Kamran Siddiqui',
+          category: 'Plumber',
+          date: '2026-11-16',
+          time: '05:00 PM - 07:00 PM',
+          notes: 'Roof water tank float valve replacement',
+          status: 'Confirmed',
+        },
+        {
+          id: 'bk-103',
+          userId: 'u-3',
+          residentName: 'Dr. Maira Farooq',
+          residentAddress: 'House 41-A, Block A',
+          providerId: 'sp5',
+          providerName: 'Nadeem Akhtar',
+          category: 'Driver',
+          date: '2026-11-17',
+          time: '10:00 AM - 12:00 PM',
+          notes: 'Airport drop-off & return pickup',
+          status: 'Confirmed',
+        },
+        {
+          id: 'bk-104',
+          userId: 'u-4',
+          residentName: 'Usman Ghani',
+          residentAddress: 'House 19-B, Block C',
+          providerId: 'sp3',
+          providerName: 'Bilal Ahmed',
+          category: 'Carpenter',
+          date: '2026-11-16',
+          time: '10:00 AM - 12:00 PM',
+          notes: 'Wardrobe sliding track alignment',
+          status: 'In Progress',
+        },
+      ],
+
+      // Society Bills Ledger
+      // Admin sees full Paid/Unpaid People List; Resident User sees ONLY their own personal bill!
+      bills: [
+        {
+          id: 'bill-01',
+          userId: 'u-current',
+          residentName: 'Zainab Tariq',
+          address: 'House 22-A, Block D',
+          nic: '42101-8834912-4',
+          month: 'November 2026',
+          amount: 'Rs. 6,500',
+          dueDate: '2026-11-20',
+          status: 'Unpaid',
+        },
+        {
+          id: 'bill-02',
+          userId: 'u-2',
+          residentName: 'Hamza Siddiqui',
+          address: 'House 08-C, Block B',
+          nic: '42201-5541209-7',
+          month: 'November 2026',
+          amount: 'Rs. 6,500',
+          dueDate: '2026-11-20',
+          status: 'Paid',
+        },
+        {
+          id: 'bill-03',
+          userId: 'u-3',
+          residentName: 'Dr. Maira Farooq',
+          address: 'House 41-A, Block A',
+          nic: '42101-9920144-2',
+          month: 'November 2026',
+          amount: 'Rs. 8,200',
+          dueDate: '2026-11-20',
+          status: 'Paid',
+        },
+        {
+          id: 'bill-04',
+          userId: 'u-4',
+          residentName: 'Usman Ghani',
+          address: 'House 19-B, Block C',
+          nic: '42301-3348711-9',
+          month: 'November 2026',
+          amount: 'Rs. 6,500',
+          dueDate: '2026-11-20',
+          status: 'Unpaid',
+        },
+        {
+          id: 'bill-05',
+          userId: 'u-5',
+          residentName: 'Hina Pervez',
+          address: 'House 03-D, Block A',
+          nic: '42101-7712093-6',
+          month: 'November 2026',
+          amount: 'Rs. 6,500',
+          dueDate: '2026-11-20',
+          status: 'Paid',
+        },
+      ],
+
+      // Landing Page Feedback Wall
+      landingFeedbacks: [
+        {
+          name: 'Dr. Maira Farooq',
+          rating: 5,
+          text: 'Borrowing tools from neighbors and booking verified electricians in one app has made society living effortless!',
+        },
+        {
+          name: 'Hamza Siddiqui',
+          rating: 5,
+          text: 'Clean interface, fast technician response, and complete transparency on society maintenance bills.',
+        },
+      ],
+    };
+
+    // =========================================================================
+    // 2. HELPER UTILITIES (Stars, Toasts, Escaping)
+    // =========================================================================
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function renderStarRating(rating) {
+      const full = Math.round(rating);
+      const stars = '★'.repeat(full) + '☆'.repeat(Math.max(0, 5 - full));
+      return `<span class="inline-flex items-center gap-1 text-amber-500 font-bold text-xs" title="${rating} out of 5 stars">
+        <span>${stars}</span>
+        <span class="text-slate-700 font-semibold">(${Number(rating).toFixed(1)})</span>
+      </span>`;
+    }
+
+    function showToast(title, message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const badgeColor =
+        type === 'success'
+          ? 'bg-emerald-500'
+          : type === 'warning'
+          ? 'bg-amber-500'
+          : 'bg-[#5b8def]';
+
+      toast.className =
+        'pointer-events-auto glass-panel rounded-2xl p-3.5 shadow-xl border border-white flex items-start gap-3 modal-animate';
+      toast.innerHTML = `
+        <span class="w-2.5 h-2.5 rounded-full ${badgeColor} mt-1.5 shrink-0"></span>
+        <div class="flex-1 min-w-0">
+          <p class="font-display font-bold text-xs text-slate-900">${escapeHtml(title)}</p>
+          <p class="text-[11px] text-slate-600 mt-0.5 leading-snug">${escapeHtml(message)}</p>
+        </div>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3600);
+    }
+
+    // =========================================================================
+    // 3. 3D LAPTOP INTERACTIVE MICRO-TILT ON MOUSE MOVE
+    // =========================================================================
+    function handleLaptopMouseMove(e) {
+      const stage = document.getElementById('laptop3DStage');
+      const wrapper = document.getElementById('laptop3DWrapper');
+      if (!stage || !wrapper) return;
+
+      const rect = stage.getBoundingClientRect();
+      const relX = (e.clientX - rect.left) / rect.width - 0.5; // -0.5 to 0.5
+      const relY = (e.clientY - rect.top) / rect.height - 0.5; // -0.5 to 0.5
+
+      const rotateY = relX * 14; // subtle follow toward cursor
+      const rotateX = 3 - relY * 10;
+
+      wrapper.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(
+        2
+      )}deg) rotateZ(0deg) translateZ(58px) scale(1.065)`;
+    }
+
+    function resetLaptopTilt() {
+      const wrapper = document.getElementById('laptop3DWrapper');
+      if (!wrapper) return;
+      wrapper.style.transform = '';
+    }
+
+    // =========================================================================
+    // 4. NAVBAR POPOVERS, ROLE SWITCHING & LOGOUT
+    // =========================================================================
+    function toggleNotificationPopover(e) {
+      e.stopPropagation();
+      const notifPop = document.getElementById('notificationPopover');
+      const profMenu = document.getElementById('profileDropdownMenu');
+      profMenu.classList.add('hidden');
+      notifPop.classList.toggle('hidden');
+      renderNotifications();
+    }
+
+    function toggleProfileDropdown(e) {
+      e.stopPropagation();
+      const profMenu = document.getElementById('profileDropdownMenu');
+      const notifPop = document.getElementById('notificationPopover');
+      notifPop.classList.add('hidden');
+      profMenu.classList.toggle('hidden');
+    }
+
+    function closeAllPopovers() {
+      document.getElementById('notificationPopover')?.classList.add('hidden');
+      document.getElementById('profileDropdownMenu')?.classList.add('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#notificationPopover') && !e.target.closest('#notifBellBtn')) {
+        document.getElementById('notificationPopover')?.classList.add('hidden');
+      }
+      if (!e.target.closest('#profileDropdownMenu') && !e.target.closest('#profileLogoBtn')) {
+        document.getElementById('profileDropdownMenu')?.classList.add('hidden');
+      }
+    });
+
+    function renderNotifications() {
+      const list = document.getElementById('notificationList');
+      const badge = document.getElementById('notifUnreadBadge');
+      const unreadCount = appState.notifications.filter((n) => n.unread).length;
+
+      badge.textContent = unreadCount;
+      badge.classList.toggle('hidden', unreadCount === 0);
+
+      list.innerHTML = appState.notifications
+        .map(
+          (n) => `
+          <div class="p-2.5 rounded-xl ${
+            n.unread ? 'bg-[#8db9f0]/20 border border-[#8db9f0]/40' : 'bg-white/60'
+          } transition">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-display font-bold text-xs text-slate-900">${escapeHtml(n.title)}</span>
+              <span class="text-[10px] text-slate-400 shrink-0">${escapeHtml(n.time)}</span>
+            </div>
+            <p class="text-[11px] text-slate-600 mt-0.5">${escapeHtml(n.desc)}</p>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function markAllNotificationsRead() {
+      appState.notifications.forEach((n) => (n.unread = false));
+      renderNotifications();
+      showToast('Notifications Cleared', 'All society alerts marked as read.', 'success');
+    }
+
+    // Switch instantly between Society Admin and Resident User
+    function switchUserRole() {
+      appState.role = appState.role === 'admin' ? 'user' : 'admin';
+      closeAllPopovers();
+      syncRoleAndSessionUI();
+
+      if (appState.role === 'admin') {
+        showToast(
+          'Switched to Society Admin',
+          'Full society administration enabled: all bookings, member accounts, and bills are visible.',
+          'info'
+        );
+      } else {
+        showToast(
+          'Switched to Resident User',
+          'Privacy mode active: you only see your own data and public service providers.',
+          'success'
+        );
+      }
+    }
+
+    // Logout: resets session state and returns cleanly to First/Landing Page
+    function handleLogout() {
+      closeAllPopovers();
+      appState.isAuthenticated = false;
+      appState.currentView = 'landing';
+      document.getElementById('dashboardView').classList.add('hidden');
+      document.getElementById('landingView').classList.remove('hidden');
+      document.getElementById('navQuickDashboardBtn').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      syncRoleAndSessionUI();
+      showToast('Logged Out', 'You have been signed out and returned to the First Page.', 'info');
+    }
+
+    function syncRoleAndSessionUI() {
+      const isAdmin = appState.role === 'admin';
+      const user = appState.currentUser;
+
+      // Top right Profile/Admin Logo Pill & Avatar
+      document.getElementById('rolePillLabel').textContent = isAdmin ? 'Society Admin' : 'Resident User';
+      document.getElementById('profileAvatarCircle').textContent = isAdmin
+        ? 'SA'
+        : user.name
+            .split(' ')
+            .map((p) => p[0])
+            .join('')
+            .slice(0, 2)
+            .toUpperCase();
+
+      document.getElementById('dropdownUserName').textContent = isAdmin ? 'Society Admin' : user.name;
+      document.getElementById('dropdownUserRole').textContent = isAdmin
+        ? 'Role: Society Admin'
+        : 'Role: Resident User';
+      document.getElementById('dropdownUserLocation').textContent = `Location: ${user.location}`;
+      document.getElementById('switchRoleBtnText').textContent = isAdmin
+        ? 'Switch to Resident User'
+        : 'Switch to Society Admin';
+
+      // Navbar subtitle
+      document.getElementById('navLocationText').textContent = user.location;
+
+      // Admin First-Page Live Bookings Monitor (ONLY visible in Society Admin role)
+      const adminLandingSection = document.getElementById('adminLandingBookingsSection');
+      if (isAdmin) {
+        adminLandingSection.classList.remove('hidden');
+        renderAdminLandingBookings();
+      } else {
+        adminLandingSection.classList.add('hidden');
+      }
+
+      // Dashboard context bar badges
+      document.getElementById('dashWelcomeTitle').textContent = isAdmin
+        ? 'Society Admin Control Center'
+        : `Welcome, ${user.name}`;
+      document.getElementById('dashRoleBadge').textContent = isAdmin ? 'Society Admin' : 'Resident User';
+      document.getElementById('dashLocationBadge').textContent = user.location;
+      document.getElementById('dashQuickSwitchLabel').textContent = isAdmin
+        ? 'Switch to Resident User'
+        : 'Switch to Society Admin';
+
+      // Re-render active feature page if currently open
+      if (appState.currentView === 'dashboard' && !document.getElementById('featureSubView').classList.contains('hidden')) {
+        renderActiveFeatureContent();
+      }
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION BETWEEN LANDING PAGE & DASHBOARD
+    // =========================================================================
+    function navigateToLanding(targetSectionId) {
+      appState.currentView = 'landing';
+      document.getElementById('dashboardView').classList.add('hidden');
+      document.getElementById('landingView').classList.remove('hidden');
+
+      setTimeout(() => {
+        const el = document.getElementById(targetSectionId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }, 40);
+    }
+
+    function returnToLandingPage() {
+      navigateToLanding('top');
+    }
+
+    function openDashboard() {
+      appState.currentView = 'dashboard';
+      document.getElementById('landingView').classList.add('hidden');
+      document.getElementById('dashboardView').classList.remove('hidden');
+      document.getElementById('navQuickDashboardBtn').classList.remove('hidden');
+      backToDashboardHub();
+      syncRoleAndSessionUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function backToDashboardHub() {
+      document.getElementById('featureSubView').classList.add('hidden');
+      document.getElementById('dashboardCardsHub').classList.remove('hidden');
+    }
+
+    function openDashboardFeature(featureKey) {
+      appState.currentView = 'dashboard';
+      appState.activeFeature = featureKey;
+      document.getElementById('landingView').classList.add('hidden');
+      document.getElementById('dashboardView').classList.remove('hidden');
+      document.getElementById('dashboardCardsHub').classList.add('hidden');
+      document.getElementById('featureSubView').classList.remove('hidden');
+      document.getElementById('navQuickDashboardBtn').classList.remove('hidden');
+
+      // Highlight active tab pill
+      document.querySelectorAll('.feature-nav-pill').forEach((btn) => {
+        if (btn.dataset.tab === featureKey) {
+          btn.classList.add('bg-gradient-to-r', 'from-[#8db9f0]', 'to-[#6395ec]', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-slate-700', 'hover:bg-[#e9e8f8]');
+        } else {
+          btn.classList.remove('bg-gradient-to-r', 'from-[#8db9f0]', 'to-[#6395ec]', 'text-white', 'shadow-sm');
+          btn.classList.add('text-slate-700', 'hover:bg-[#e9e8f8]');
+        }
+      });
+
+      renderActiveFeatureContent();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 6. AUTHENTICATION MODAL (LOGIN & SIGN UP) + LOCATION POPUP FLOW
+    // =========================================================================
+    function openAuthModal(defaultTab = 'signup') {
+      document.getElementById('authModal').classList.remove('hidden');
+      switchAuthTab(defaultTab);
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.add('hidden');
+    }
+
+    function switchAuthTab(tab) {
+      const loginBtn = document.getElementById('tabLoginBtn');
+      const signupBtn = document.getElementById('tabSignupBtn');
+      const loginForm = document.getElementById('loginForm');
+      const signupForm = document.getElementById('signupForm');
+
+      document.getElementById('signupErrorMsg').classList.add('hidden');
+
+      if (tab === 'login') {
+        loginBtn.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
+        loginBtn.classList.remove('text-slate-600');
+        signupBtn.classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+        signupBtn.classList.add('text-slate-600');
+        loginForm.classList.remove('hidden');
+        signupForm.classList.add('hidden');
+      } else {
+        signupBtn.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
+        signupBtn.classList.remove('text-slate-600');
+        loginBtn.classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+        loginBtn.classList.add('text-slate-600');
+        signupForm.classList.remove('hidden');
+        loginForm.classList.add('hidden');
+      }
+    }
+
+    function fillDemoCredentials(roleType) {
+      if (roleType === 'admin') {
+        document.getElementById('loginEmail').value = 'admin@society.com';
+        document.getElementById('loginPassword').value = 'admin1234';
+      } else {
+        document.getElementById('loginEmail').value = 'zainab.tariq@society.com';
+        document.getElementById('loginPassword').value = 'resident123';
+      }
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      if (!email) return;
+
+      appState.isAuthenticated = true;
+
+      if (email.toLowerCase().includes('admin')) {
+        appState.role = 'admin';
+      } else {
+        appState.role = 'user';
+        const matched = appState.members.find((m) => m.email.toLowerCase() === email.toLowerCase());
+        if (matched) {
+          appState.currentUser = { ...appState.currentUser, ...matched };
+        } else {
+          const derivedName = email
+            .split('@')[0]
+            .replace(/[._]/g, ' ')
+            .replace(/\b\w/g, (c) => c.toUpperCase());
+          appState.currentUser.name = derivedName;
+          appState.currentUser.email = email;
+        }
+      }
+
+      closeAuthModal();
+      openLocationModal();
+    }
+
+    function handleSignupSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('signupName').value.trim();
+      const email = document.getElementById('signupEmail').value.trim();
+      const nic = document.getElementById('signupNic').value.trim();
+      const address = document.getElementById('signupAddress').value.trim();
+      const password = document.getElementById('signupPassword').value;
+      const confirmPassword = document.getElementById('signupConfirmPassword').value;
+      const errBox = document.getElementById('signupErrorMsg');
+
+      if (password.length < 6) {
+        errBox.textContent = 'Password must be at least 6 characters long.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        errBox.textContent = 'Password and Confirm Password do not match.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      errBox.classList.add('hidden');
+
+      const newUserId = 'u-' + Date.now();
+      const newMember = {
+        id: newUserId,
+        name,
+        email,
+        nic,
+        address,
+        location: 'Block D - Lavender Heights',
+        joinedDate: new Date().toISOString().slice(0, 10),
+        isNew: true,
+        rating: 5.0,
+        reviewCount: 1,
+      };
+
+      // Add newly registered resident to members list & billing ledger
+      appState.members.unshift(newMember);
+      appState.bills.unshift({
+        id: 'bill-' + Date.now(),
+        userId: newUserId,
+        residentName: name,
+        address,
+        nic,
+        month: 'November 2026',
+        amount: 'Rs. 6,500',
+        dueDate: '2026-11-25',
+        status: 'Unpaid',
+      });
+
+      appState.currentUser = newMember;
+      appState.isAuthenticated = true;
+      appState.role = 'user';
+
+      closeAuthModal();
+      openLocationModal();
+    }
+
+    // Location Popup Modal
+    function openLocationModal() {
+      const modal = document.getElementById('locationModal');
+      const input = document.getElementById('locationInputField');
+      input.value = appState.currentUser.location || '';
+      modal.classList.remove('hidden');
+    }
+
+    function selectPresetLocation(locText) {
+      document.getElementById('locationInputField').value = locText;
+    }
+
+    function handleLocationSubmit(e) {
+      e.preventDefault();
+      const loc = document.getElementById('locationInputField').value.trim();
+      if (!loc) return;
+
+      appState.currentUser.location = loc;
+      document.getElementById('locationModal').classList.add('hidden');
+      openDashboard();
+      showToast('Location Verified', `Connected to ${loc}. Welcome to your dashboard!`, 'success');
+    }
+
+    // =========================================================================
+    // 7. LANDING PAGE SECTIONS RENDERERS (Admin Bookings & Feedback)
+    // =========================================================================
+    function renderAdminLandingBookings() {
+      const grid = document.getElementById('adminLandingBookingsGrid');
+      if (!grid) return;
+
+      grid.innerHTML = appState.bookings
+        .map(
+          (b) => `
+          <div class="bg-white/85 rounded-2xl p-4 border border-white shadow-sm flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#8db9f0]/25 text-[#3664c9]">
+                  ${escapeHtml(b.category)}
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                  b.status === 'In Progress'
+                    ? 'bg-amber-100 text-amber-800'
+                    : b.status === 'Completed'
+                    ? 'bg-emerald-100 text-emerald-800'
+                    : 'bg-indigo-100 text-indigo-800'
+                }">
+                  ${escapeHtml(b.status)}
+                </span>
+              </div>
+              <h4 class="font-display font-bold text-sm text-slate-900 mt-2">
+                ${escapeHtml(b.providerName)}
+              </h4>
+              <p class="text-xs text-slate-600 mt-0.5">${escapeHtml(b.notes)}</p>
+            </div>
+
+            <div class="pt-2.5 border-t border-slate-100 text-[11px] text-slate-600 space-y-0.5">
+              <div><strong>Booked By:</strong> ${escapeHtml(b.residentName)}</div>
+              <div><strong>Address:</strong> ${escapeHtml(b.residentAddress)}</div>
+              <div><strong>Schedule:</strong> ${escapeHtml(b.date)} • ${escapeHtml(b.time)}</div>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function renderLandingFeedbackWall() {
+      const wall = document.getElementById('recentFeedbackWall');
+      if (!wall) return;
+      wall.innerHTML = appState.landingFeedbacks
+        .slice(0, 3)
+        .map(
+          (fb) => `
+          <div class="bg-white/75 rounded-2xl p-3.5 border border-white">
+            <div class="flex items-center justify-between">
+              <span class="font-display font-bold text-xs text-slate-900">${escapeHtml(fb.name)}</span>
+              <span class="text-amber-500 text-xs">${'★'.repeat(fb.rating)}</span>
+            </div>
+            <p class="text-xs text-slate-600 mt-1">${escapeHtml(fb.text)}</p>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function submitLandingFeedback(e) {
+      e.preventDefault();
+      const name = document.getElementById('fbNameInput').value.trim();
+      const rating = parseInt(document.getElementById('fbRatingInput').value, 10) || 5;
+      const text = document.getElementById('fbMessageInput').value.trim();
+      if (!name || !text) return;
+
+      appState.landingFeedbacks.unshift({ name, rating, text });
+      document.getElementById('fbNameInput').value = '';
+      document.getElementById('fbMessageInput').value = '';
+      renderLandingFeedbackWall();
+      showToast('Feedback Submitted', 'Thank you! Your feedback has been shared with the society board.', 'success');
+    }
+
+    // =========================================================================
+    // 8. FEATURE PAGES RENDERER (With Strict Role-Based Privacy Enforcement)
+    // =========================================================================
+    function renderActiveFeatureContent() {
+      const container = document.getElementById('featureDynamicContent');
+      const feature = appState.activeFeature;
+
+      if (feature === 'borrow') {
+        container.innerHTML = buildBorrowFeatureHTML();
+      } else if (feature === 'sale') {
+        container.innerHTML = buildSaleFeatureHTML();
+      } else if (feature === 'booking') {
+        container.innerHTML = buildBookingFeatureHTML();
+      } else if (feature === 'reviews') {
+        container.innerHTML = buildReviewsFeatureHTML();
+      } else if (feature === 'bills') {
+        container.innerHTML = buildBillsFeatureHTML();
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // FEATURE 1: BORROW (Community Chat + Star Ratings on Customer Names)
+    // -------------------------------------------------------------------------
+    function buildBorrowFeatureHTML() {
+      const isAdmin = appState.role === 'admin';
+
+      const chatCards = appState.borrowMessages
+        .map(
+          (msg) => `
+          <div class="bg-white/85 rounded-2xl p-4 sm:p-5 border border-white shadow-sm space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-full bg-gradient-to-br from-[#8db9f0] to-[#6395ec] text-white font-display font-bold text-xs flex items-center justify-center">
+                  ${escapeHtml(msg.senderName.slice(0, 2).toUpperCase())}
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-display font-bold text-sm text-slate-900">${escapeHtml(msg.senderName)}</span>
+                    ${renderStarRating(msg.senderStars)}
+                  </div>
+                  ${
+                    isAdmin
+                      ? `<p class="text-[11px] text-indigo-600 font-medium">Admin View: ${escapeHtml(
+                          msg.senderAddress
+                        )} • NIC: ${escapeHtml(msg.senderNic)}</p>`
+                      : `<p class="text-[11px] text-slate-400">Verified Neighbor • Private details protected</p>`
+                  }
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${
+                  msg.status === 'Available'
+                    ? 'bg-emerald-100 text-emerald-800'
+                    : 'bg-amber-100 text-amber-800'
+                }">
+                  ${escapeHtml(msg.status)}
+                </span>
+                <span class="text-[11px] text-slate-400">${escapeHtml(msg.time)}</span>
+              </div>
+            </div>
+
+            <div class="inline-block px-3 py-1 rounded-lg bg-[#e9e8f8] text-xs font-bold text-[#4675dc]">
+              📦 Item: ${escapeHtml(msg.itemTag)}
+            </div>
+
+            <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(msg.message)}</p>
+
+            <div class="pt-1 flex items-center justify-end">
+              ${
+                msg.status === 'Available'
+                  ? `<button onclick="requestBorrowItem('${msg.id}')" class="px-4 py-1.5 rounded-xl bg-gradient-to-r from-[#8db9f0] to-[#6395ec] text-white font-bold text-xs shadow-sm hover:opacity-95 transition">
+                      Borrow This Item
+                    </button>`
+                  : `<span class="text-xs font-semibold text-slate-400">Currently Borrowed</span>`
+              }
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left: Live Community Borrow Chat Feed -->
+          <div class="lg:col-span-8 glass-panel rounded-3xl p-5 sm:p-7 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200/70">
+              <div>
+                <h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">
+                  Community Borrow Chat & Shared Tools
+                </h2>
+                <p class="text-xs text-slate-600 mt-0.5">
+                  Chat with trusted neighbors to borrow tools, appliances, and event items. Star ratings reflect neighbor reliability.
+                </p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+                ● Live Neighbor Feed
+              </span>
+            </div>
+
+            <div class="space-y-3.5 max-h-[540px] overflow-y-auto pr-1">
+              ${chatCards}
+            </div>
+          </div>
+
+          <!-- Right: Post Message or Offer/Request Item -->
+          <div class="lg:col-span-4 glass-panel rounded-3xl p-5 sm:p-6 h-fit space-y-4">
+            <h3 class="font-display font-extrabold text-lg text-slate-900">Post to Borrow Chat</h3>
+            <p class="text-xs text-slate-600">
+              Offer an item for neighbors to borrow or ask the community for something you need today.
+            </p>
+
+            <form onsubmit="submitBorrowChatMessage(event)" class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Item Name</label>
+                <input
+                  id="borrowItemInput"
+                  type="text"
+                  required
+                  placeholder="e.g., Bosch Hammer Drill / Camping Tent"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#8db9f0]"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Post Type</label>
+                <select id="borrowTypeInput" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm">
+                  <option value="Available">Available to Lend</option>
+                  <option value="Requested">Requesting to Borrow</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Chat Message</label>
+                <textarea
+                  id="borrowMsgInput"
+                  rows="3"
+                  required
+                  placeholder="Write a friendly message to your neighbors..."
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#8db9f0]"
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn-premium w-full py-3 rounded-xl font-display font-bold text-sm">
+                Send to Borrow Chat
+              </button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function submitBorrowChatMessage(e) {
+      e.preventDefault();
+      const itemTag = document.getElementById('borrowItemInput').value.trim();
+      const status = document.getElementById('borrowTypeInput').value;
+      const message = document.getElementById('borrowMsgInput').value.trim();
+      if (!itemTag || !message) return;
+
+      const user = appState.currentUser;
+      appState.borrowMessages.unshift({
+        id: 'b-' + Date.now(),
+        userId: user.id,
+        senderName: appState.role === 'admin' ? 'Society Admin' : user.name,
+        senderStars: user.rating || 4.9,
+        senderAddress: user.address,
+        senderNic: user.nic,
+        itemTag,
+        status,
+        message,
+        time: 'Just now',
+      });
+
+      renderActiveFeatureContent();
+      showToast('Posted to Borrow Chat', `Your post for "${itemTag}" is now live.`, 'success');
+    }
+
+    function requestBorrowItem(borrowId) {
+      const target = appState.borrowMessages.find((m) => m.id === borrowId);
+      if (!target) return;
+      target.status = 'Borrowed';
+      renderActiveFeatureContent();
+      showToast(
+        'Borrow Request Confirmed',
+        `You reserved "${target.itemTag}" from ${target.senderName}.`,
+        'success'
+      );
+    }
+
+    // -------------------------------------------------------------------------
+    // FEATURE 2: SALE THINGS (Marketplace + Image Upload & Details)
+    // -------------------------------------------------------------------------
+    function buildSaleFeatureHTML() {
+      const isAdmin = appState.role === 'admin';
+      const filter = appState.activeSaleFilter;
+
+      const visibleItems = appState.saleItems.filter((item) => {
+        if (filter === 'My Listings') {
+          return item.sellerId === appState.currentUser.id;
+        }
+        return true;
+      });
+
+      const cardsHtml = visibleItems
+        .map(
+          (item) => `
+          <div class="bg-white/85 rounded-2xl overflow-hidden border border-white shadow-sm flex flex-col justify-between group">
+            <div>
+              ${
+                item.imageUrl
+                  ? `<div class="h-44 w-full bg-slate-100 overflow-hidden relative">
+                      <img src="${item.imageUrl}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                      <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 text-[11px] font-bold text-slate-800 shadow-sm">
+                        ${escapeHtml(item.condition)}
+                      </span>
+                    </div>`
+                  : `<div class="h-44 w-full bg-gradient-to-br ${item.accentGradient} p-4 flex flex-col items-center justify-center relative text-white">
+                      <span class="text-5xl drop-shadow-md group-hover:scale-110 transition-transform">${item.emoji || '📦'}</span>
+                      <span class="mt-2 text-xs font-bold tracking-wide bg-white/20 px-3 py-0.5 rounded-full backdrop-blur-sm">
+                        ${escapeHtml(item.category)}
+                      </span>
+                      <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 text-[11px] font-bold text-slate-800 shadow-sm">
+                        ${escapeHtml(item.condition)}
+                      </span>
+                    </div>`
+              }
+
+              <div class="p-4 space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <h4 class="font-display font-bold text-base text-slate-900 leading-snug">${escapeHtml(item.title)}</h4>
+                  <span class="font-display font-extrabold text-sm text-[#4675dc] whitespace-nowrap">${escapeHtml(item.price)}</span>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(item.description)}</p>
+              </div>
+            </div>
+
+            <div class="px-4 pb-4 pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs font-bold text-slate-800">${escapeHtml(item.sellerName)}</span>
+                  ${renderStarRating(item.sellerStars)}
+                </div>
+                ${
+                  isAdmin
+                    ? `<p class="text-[10px] text-indigo-600 font-semibold">Admin: ${escapeHtml(item.sellerAddress)}</p>`
+                    : `<p class="text-[10px] text-slate-400">Verified Neighbor</p>`
+                }
+              </div>
+
+              <button
+                onclick="expressInterestInSale('${escapeHtml(item.title)}', '${escapeHtml(item.sellerName)}')"
+                class="px-3 py-1.5 rounded-xl bg-[#e9e8f8] hover:bg-[#8db9f0]/40 text-xs font-bold text-slate-900 transition"
+              >
+                Buy / Inquire
+              </button>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left: Marketplace Grid -->
+          <div class="lg:col-span-8 glass-panel rounded-3xl p-5 sm:p-7 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200/70">
+              <div>
+                <h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">
+                  Society Buy & Sell Marketplace
+                </h2>
+                <p class="text-xs text-slate-600 mt-0.5">
+                  Browse pre-loved furniture, appliances, and essentials listed by neighbors.
+                </p>
+              </div>
+
+              <div class="flex items-center gap-1.5 bg-white/80 p-1 rounded-xl border border-slate-200/80">
+                <button
+                  onclick="setSaleFilter('All')"
+                  class="px-3 py-1 rounded-lg text-xs font-bold ${
+                    filter === 'All' ? 'bg-[#8db9f0] text-white' : 'text-slate-600'
+                  }"
+                >
+                  All Items (${appState.saleItems.length})
+                </button>
+                <button
+                  onclick="setSaleFilter('My Listings')"
+                  class="px-3 py-1 rounded-lg text-xs font-bold ${
+                    filter === 'My Listings' ? 'bg-[#8db9f0] text-white' : 'text-slate-600'
+                  }"
+                >
+                  My Listed Items
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${cardsHtml || '<p class="text-sm text-slate-500 col-span-2 py-8 text-center">No items listed under this filter yet.</p>'}
+            </div>
+          </div>
+
+          <!-- Right: Post Item for Sale (with Real Image Upload + Preview) -->
+          <div class="lg:col-span-4 glass-panel rounded-3xl p-5 sm:p-6 h-fit space-y-4">
+            <h3 class="font-display font-extrabold text-lg text-slate-900">List an Item for Sale</h3>
+            <p class="text-xs text-slate-600">
+              Upload a photo of your item, add pricing & details, and publish directly to the society marketplace.
+            </p>
+
+            <form onsubmit="submitNewSaleItem(event)" class="space-y-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Upload Item Photo</label>
+                <input
+                  id="saleImageFileInput"
+                  type="file"
+                  accept="image/*"
+                  onchange="handleSaleImageUpload(event)"
+                  class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#e9e8f8] file:text-[#4675dc] hover:file:bg-[#8db9f0]/30 cursor-pointer"
+                />
+                <div id="saleImagePreviewBox" class="${
+                  appState.salePreviewImageDataUrl ? '' : 'hidden'
+                } mt-2 h-28 rounded-xl overflow-hidden border border-white shadow-sm">
+                  <img id="saleImagePreviewImg" src="${appState.salePreviewImageDataUrl}" alt="Preview" class="w-full h-full object-cover" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Item Title</label>
+                <input
+                  id="saleTitleInput"
+                  type="text"
+                  required
+                  placeholder="e.g., Samsung Microwave Oven"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm"
+                />
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Price</label>
+                  <input
+                    id="salePriceInput"
+                    type="text"
+                    required
+                    placeholder="Rs. 11,500"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm"
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Condition</label>
+                  <select id="saleConditionInput" class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm">
+                    <option>Like New</option>
+                    <option>Gently Used</option>
+                    <option>Brand New</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Item Details</label>
+                <textarea
+                  id="saleDescInput"
+                  rows="3"
+                  required
+                  placeholder="Describe dimensions, age, warranty, or reason for selling..."
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm"
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn-premium w-full py-3 rounded-xl font-display font-bold text-sm">
+                Publish Item for Sale
+              </button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function setSaleFilter(filterName) {
+      appState.activeSaleFilter = filterName;
+      renderActiveFeatureContent();
+    }
+
+    function handleSaleImageUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (evt) {
+        appState.salePreviewImageDataUrl = evt.target?.result || '';
+        const previewBox = document.getElementById('saleImagePreviewBox');
+        const previewImg = document.getElementById('saleImagePreviewImg');
+        if (previewBox && previewImg && appState.salePreviewImageDataUrl) {
+          previewImg.src = appState.salePreviewImageDataUrl;
+          previewBox.classList.remove('hidden');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function submitNewSaleItem(e) {
+      e.preventDefault();
+      const title = document.getElementById('saleTitleInput').value.trim();
+      const price = document.getElementById('salePriceInput').value.trim();
+      const condition = document.getElementById('saleConditionInput').value;
+      const description = document.getElementById('saleDescInput').value.trim();
+      if (!title || !price || !description) return;
+
+      const user = appState.currentUser;
+      appState.saleItems.unshift({
+        id: 's-' + Date.now(),
+        sellerId: user.id,
+        sellerName: appState.role === 'admin' ? 'Society Admin' : user.name,
+        sellerStars: user.rating || 4.9,
+        sellerAddress: user.address,
+        title,
+        price,
+        category: 'Community Listing',
+        condition,
+        description,
+        imageUrl: appState.salePreviewImageDataUrl || '',
+        accentGradient: 'from-[#8db9f0] to-[#6395ec]',
+        emoji: '🏷️',
+      });
+
+      appState.salePreviewImageDataUrl = '';
+      renderActiveFeatureContent();
+      showToast('Item Listed', `"${title}" is now live in the Society Marketplace.`, 'success');
+    }
+
+    function expressInterestInSale(itemTitle, sellerName) {
+      showToast(
+        'Purchase Inquiry Sent',
+        `Your interest in "${itemTitle}" has been notified to ${sellerName}.`,
+        'success'
+      );
+    }
+
+    // -------------------------------------------------------------------------
+    // FEATURE 3: BOOKING (Electrician, Plumber, Carpenter, House Help, Driver)
+    // - Both Admin and Resident Users see Service Providers' Name, Email & Reviews
+    // - Ongoing Bookings List:
+    //   * Society Admin sees ALL bookings across the society (synced with First Page)
+    //   * Resident User sees ONLY their own personal bookings!
+    // -------------------------------------------------------------------------
+    function buildBookingFeatureHTML() {
+      const isAdmin = appState.role === 'admin';
+      const categories = ['All', 'Electrician', 'Plumber', 'Carpenter', 'House Help', 'Driver'];
+      const activeCat = appState.activeBookingFilter;
+
+      const filteredProviders = appState.serviceProviders.filter((sp) =>
+        activeCat === 'All' ? true : sp.category === activeCat
+      );
+
+      // STRICT PRIVACY: Admin sees all bookings; Resident User sees ONLY their own bookings
+      const visibleBookings = isAdmin
+        ? appState.bookings
+        : appState.bookings.filter((b) => b.userId === appState.currentUser.id);
+
+      const categoryPills = categories
+        .map(
+          (cat) => `
+          <button
+            onclick="setBookingCategoryFilter('${cat}')"
+            class="px-3.5 py-1.5 rounded-full text-xs font-bold transition ${
+              activeCat === cat
+                ? 'bg-gradient-to-r from-[#8db9f0] to-[#6395ec] text-white shadow-sm'
+                : 'bg-white/80 text-slate-700 hover:bg-[#e9e8f8]'
+            }"
+          >
+            ${cat}
+          </button>
+        `
+        )
+        .join('');
+
+      const providerCards = filteredProviders
+        .map(
+          (sp) => `
+          <div class="bg-white/85 rounded-2xl p-5 border border-white shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#8db9f0] to-[#6875f5] text-white font-display font-bold text-sm flex items-center justify-center shadow-sm">
+                    ${escapeHtml(sp.name.slice(0, 2).toUpperCase())}
+                  </div>
+                  <div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-[#e9e8f8] text-[11px] font-bold text-[#4675dc]">
+                      ${escapeHtml(sp.category)}
+                    </span>
+                    <h4 class="font-display font-bold text-base text-slate-900 mt-1">${escapeHtml(sp.name)}</h4>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">
+                  ● Available
+                </span>
+              </div>
+
+              <!-- Public Technician Email & Rating (Visible to all Residents & Admin) -->
+              <div class="text-xs text-slate-600 space-y-1 bg-slate-50/80 p-3 rounded-xl">
+                <div><strong>Email:</strong> <span class="text-[#4675dc] font-medium">${escapeHtml(sp.email)}</span></div>
+                <div class="flex items-center justify-between">
+                  <span><strong>Experience:</strong> ${escapeHtml(sp.experience)}</span>
+                  ${renderStarRating(sp.rating)}
+                </div>
+              </div>
+
+              <div class="bg-[#e9e8f8]/55 rounded-xl p-3">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
+                  Latest Resident Review (${sp.reviewsCount} reviews)
+                </span>
+                <p class="text-xs text-slate-700 italic mt-0.5">“${escapeHtml(sp.latestReview)}”</p>
+              </div>
+            </div>
+
+            <button
+              onclick="openBookingModal('${sp.id}')"
+              class="btn-premium w-full py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm"
+            >
+              Book ${escapeHtml(sp.category)} Now
+            </button>
+          </div>
+        `
+        )
+        .join('');
+
+      const bookingsRows = visibleBookings
+        .map(
+          (b) => `
+          <div class="bg-white/85 rounded-2xl p-4 border border-white shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#8db9f0]/25 text-[#3664c9]">
+                  ${escapeHtml(b.category)}
+                </span>
+                <span class="font-display font-bold text-sm text-slate-900">${escapeHtml(b.providerName)}</span>
+                <span class="text-xs text-slate-500">• ${escapeHtml(b.date)} (${escapeHtml(b.time)})</span>
+              </div>
+              <p class="text-xs text-slate-600">${escapeHtml(b.notes)}</p>
+              ${
+                isAdmin
+                  ? `<p class="text-[11px] font-semibold text-indigo-700">
+                      Booked By: ${escapeHtml(b.residentName)} (${escapeHtml(b.residentAddress)})
+                    </p>`
+                  : `<p class="text-[11px] text-slate-400">Your Personal Booking • Private to your account</p>`
+              }
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="px-3 py-1 rounded-full text-xs font-bold ${
+                b.status === 'Completed'
+                  ? 'bg-emerald-100 text-emerald-800'
+                  : b.status === 'In Progress'
+                  ? 'bg-amber-100 text-amber-800'
+                  : 'bg-indigo-100 text-indigo-800'
+              }">
+                ${escapeHtml(b.status)}
+              </span>
+              ${
+                isAdmin && b.status !== 'Completed'
+                  ? `<button onclick="markBookingCompleted('${b.id}')" class="px-3 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                      Mark Done
+                    </button>`
+                  : ''
+              }
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      return `
+        <div class="space-y-6">
+          <!-- Verified Service Providers Directory -->
+          <div class="glass-panel rounded-3xl p-5 sm:p-7 space-y-5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-3 border-b border-slate-200/70">
+              <div>
+                <h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">
+                  Book Verified Society Staff & Technicians
+                </h2>
+                <p class="text-xs text-slate-600 mt-0.5">
+                  Select an Electrician, Plumber, Carpenter, House Help, or Driver. Public emails and verified ratings are shown for your convenience.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-1.5">${categoryPills}</div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${providerCards}
+            </div>
+          </div>
+
+          <!-- Active Bookings Monitor (Admin sees ALL society bookings; Resident User sees ONLY their own) -->
+          <div class="glass-panel rounded-3xl p-5 sm:p-7 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-display font-extrabold text-lg sm:text-xl text-slate-900">
+                  ${isAdmin ? 'All Active Society Bookings (Admin Portal)' : 'My Personal Service Bookings'}
+                </h3>
+                <p class="text-xs text-slate-600">
+                  ${
+                    isAdmin
+                      ? 'Synced live with the Society Admin monitor on the First Page.'
+                      : 'Privacy Protected: Only bookings placed from your account are displayed here.'
+                  }
+                </p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-white text-xs font-bold text-slate-700 border border-slate-200">
+                ${visibleBookings.length} Booking(s)
+              </span>
+            </div>
+
+            <div class="space-y-3">
+              ${
+                bookingsRows ||
+                '<p class="text-sm text-slate-500 py-6 text-center">You have no active bookings yet. Book any specialist above!</p>'
+              }
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setBookingCategoryFilter(cat) {
+      appState.activeBookingFilter = cat;
+      renderActiveFeatureContent();
+    }
+
+    function openBookingModal(providerId) {
+      const provider = appState.serviceProviders.find((sp) => sp.id === providerId);
+      if (!provider) return;
+
+      document.getElementById('bookingProviderId').value = provider.id;
+      document.getElementById('bookingModalCategoryBadge').textContent = provider.category;
+      document.getElementById('bookingModalProviderName').textContent = `Book ${provider.name}`;
+      document.getElementById('bookingModalProviderEmail').textContent = `Email: ${provider.email}`;
+      document.getElementById('bookingDateInput').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('bookingNotesInput').value = '';
+      document.getElementById('bookingModal').classList.remove('hidden');
+    }
+
+    function closeBookingModal() {
+      document.getElementById('bookingModal').classList.add('hidden');
+    }
+
+    function submitServiceBooking(e) {
+      e.preventDefault();
+      const providerId = document.getElementById('bookingProviderId').value;
+      const date = document.getElementById('bookingDateInput').value;
+      const time = document.getElementById('bookingTimeInput').value;
+      const notes = document.getElementById('bookingNotesInput').value.trim();
+
+      const provider = appState.serviceProviders.find((sp) => sp.id === providerId);
+      if (!provider || !notes) return;
+
+      const user = appState.currentUser;
+      appState.bookings.unshift({
+        id: 'bk-' + Date.now(),
+        userId: user.id,
+        residentName: appState.role === 'admin' ? 'Society Admin' : user.name,
+        residentAddress: user.address,
+        providerId: provider.id,
+        providerName: provider.name,
+        category: provider.category,
+        date,
+        time,
+        notes,
+        status: 'Confirmed',
+      });
+
+      closeBookingModal();
+      renderAdminLandingBookings();
+      renderActiveFeatureContent();
+      showToast(
+        'Booking Confirmed',
+        `${provider.name} (${provider.category}) booked for ${date} at ${time}.`,
+        'success'
+      );
+    }
+
+    function markBookingCompleted(bookingId) {
+      const bk = appState.bookings.find((b) => b.id === bookingId);
+      if (!bk) return;
+      bk.status = 'Completed';
+      renderAdminLandingBookings();
+      renderActiveFeatureContent();
+      showToast('Booking Updated', `Booking #${bk.id} marked as Completed.`, 'success');
+    }
+
+    // -------------------------------------------------------------------------
+    // FEATURE 4: CHECK REVIEWS & MEMBERS
+    // - Society Admin: Sees ALL member accounts, NEW joiner badges, NIC, Address & Reviews
+    // - Resident User (Strict Privacy): CANNOT see other residents' personal accounts/NIC/addresses!
+    //   Sees ONLY their own personal account summary + Public Service Staff Reviews & Review Form.
+    // -------------------------------------------------------------------------
+    function buildReviewsFeatureHTML() {
+      const isAdmin = appState.role === 'admin';
+
+      if (isAdmin) {
+        const newJoinersCount = appState.members.filter((m) => m.isNew).length;
+        const memberRows = appState.members
+          .map(
+            (m) => `
+            <div class="bg-white/85 rounded-2xl p-4 border border-white shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#8db9f0] to-[#6875f5] text-white font-display font-bold text-xs flex items-center justify-center shrink-0">
+                  ${escapeHtml(m.name.slice(0, 2).toUpperCase())}
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-display font-bold text-sm text-slate-900">${escapeHtml(m.name)}</span>
+                    ${
+                      m.isNew
+                        ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-extrabold tracking-wide">NEW JOINER</span>`
+                        : ''
+                    }
+                    ${renderStarRating(m.rating)}
+                  </div>
+                  <p class="text-xs text-slate-600 mt-0.5">
+                    <strong>House:</strong> ${escapeHtml(m.address)} • <strong>NIC:</strong> ${escapeHtml(m.nic)}
+                  </p>
+                  <p class="text-[11px] text-slate-500">
+                    Email: ${escapeHtml(m.email)} • Joined: ${escapeHtml(m.joinedDate)}
+                  </p>
+                </div>
+              </div>
+
+              <div class="text-right shrink-0">
+                <span class="px-3 py-1 rounded-full bg-[#e9e8f8] text-xs font-bold text-[#4675dc]">
+                  ${m.reviewCount} Community Reviews
+                </span>
+              </div>
+            </div>
+          `
+          )
+          .join('');
+
+        return `
+          <div class="glass-panel rounded-3xl p-5 sm:p-7 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200/70">
+              <div>
+                <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">
+                  🛡️ Society Admin Member Directory
+                </span>
+                <h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 mt-2">
+                  All Society Accounts, New Joiners & Reviews
+                </h2>
+                <p class="text-xs text-slate-600">
+                  Track everyone active on the platform, verify newly registered members, and inspect community ratings.
+                </p>
+              </div>
+
+              <div class="flex gap-3">
+                <div class="bg-white/90 rounded-2xl px-4 py-2.5 text-center border border-white">
+                  <div class="font-display font-extrabold text-lg text-slate-900">${appState.members.length}</div>
+                  <div class="text-[10px] font-bold text-slate-500 uppercase">Total Members</div>
+                </div>
+                <div class="bg-emerald-50 rounded-2xl px-4 py-2.5 text-center border border-emerald-100">
+                  <div class="font-display font-extrabold text-lg text-emerald-700">${newJoinersCount}</div>
+                  <div class="text-[10px] font-bold text-emerald-700 uppercase">New Joiners</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-3">${memberRows}</div>
+          </div>
+        `;
+      }
+
+      // RESIDENT USER MODE: Strict Privacy — Only own personal data + public staff reviews!
+      const u = appState.currentUser;
+      const myBookingsCount = appState.bookings.filter((b) => b.userId === u.id).length;
+      const mySalesCount = appState.saleItems.filter((s) => s.sellerId === u.id).length;
+
+      const staffReviewsHtml = appState.serviceProviders
+        .map(
+          (sp) => `
+          <div class="bg-white/85 rounded-2xl p-4 border border-white shadow-sm space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="font-display font-bold text-sm text-slate-900">${escapeHtml(sp.name)}</span>
+                <span class="ml-2 px-2 py-0.5 rounded-full bg-[#e9e8f8] text-[10px] font-bold text-[#4675dc]">
+                  ${escapeHtml(sp.category)}
+                </span>
+              </div>
+              ${renderStarRating(sp.rating)}
+            </div>
+            <p class="text-xs text-slate-500">Email: ${escapeHtml(sp.email)}</p>
+            <p class="text-xs text-slate-700 italic">“${escapeHtml(sp.latestReview)}”</p>
+          </div>
+        `
+        )
+        .join('');
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left: User's Own Private Profile & Activity Summary ONLY -->
+          <div class="lg:col-span-5 glass-panel rounded-3xl p-5 sm:p-7 space-y-5 h-fit">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+              <span>🔒 Personal Privacy Mode Active</span>
+            </div>
+
+            <div>
+              <h2 class="font-display font-extrabold text-xl text-slate-900">My Account & Reviews</h2>
+              <p class="text-xs text-slate-600 mt-0.5">
+                Other residents' personal details are hidden. Only your personal profile and activity are shown.
+              </p>
+            </div>
+
+            <div class="bg-white/85 rounded-2xl p-4 border border-white space-y-2 text-xs">
+              <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+                <span class="font-display font-bold text-base text-slate-900">${escapeHtml(u.name)}</span>
+                ${renderStarRating(u.rating || 4.9)}
+              </div>
+              <div><strong>Email:</strong> ${escapeHtml(u.email)}</div>
+              <div><strong>NIC Number:</strong> ${escapeHtml(u.nic)}</div>
+              <div><strong>House Address:</strong> ${escapeHtml(u.address)}</div>
+              <div><strong>Sector / Location:</strong> ${escapeHtml(u.location)}</div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-white/80 rounded-2xl p-3.5 text-center border border-white">
+                <div class="font-display font-extrabold text-lg text-slate-900">${myBookingsCount}</div>
+                <div class="text-[11px] font-semibold text-slate-500">My Bookings</div>
+              </div>
+              <div class="bg-white/80 rounded-2xl p-3.5 text-center border border-white">
+                <div class="font-display font-extrabold text-lg text-slate-900">${mySalesCount}</div>
+                <div class="text-[11px] font-semibold text-slate-500">My Sale Items</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Verified Staff Reviews & Submit Review -->
+          <div class="lg:col-span-7 glass-panel rounded-3xl p-5 sm:p-7 space-y-5">
+            <div>
+              <h3 class="font-display font-extrabold text-xl text-slate-900">
+                Verified Service Staff Ratings & Reviews
+              </h3>
+              <p class="text-xs text-slate-600">
+                View ratings for society electricians, plumbers, carpenters, house help & drivers, or leave your own review.
+              </p>
+            </div>
+
+            <form onsubmit="submitStaffReview(event)" class="bg-white/80 rounded-2xl p-4 border border-white space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Select Service Specialist</label>
+                  <select id="reviewProviderSelect" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm">
+                    ${appState.serviceProviders
+                      .map((sp) => `<option value="${sp.id}">${escapeHtml(sp.name)} (${escapeHtml(sp.category)})</option>`)
+                      .join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Star Rating</label>
+                  <select id="reviewStarSelect" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm">
+                    <option value="5">★★★★★ (5.0)</option>
+                    <option value="4">★★★★☆ (4.0)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <input
+                  id="reviewCommentInput"
+                  type="text"
+                  required
+                  placeholder="Write a helpful review of their work..."
+                  class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm"
+                />
+                <button type="submit" class="btn-premium px-4 py-2 rounded-xl font-display font-bold text-xs shrink-0">
+                  Post Review
+                </button>
+              </div>
+            </form>
+
+            <div class="space-y-3">${staffReviewsHtml}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function submitStaffReview(e) {
+      e.preventDefault();
+      const spId = document.getElementById('reviewProviderSelect').value;
+      const comment = document.getElementById('reviewCommentInput').value.trim();
+      const sp = appState.serviceProviders.find((item) => item.id === spId);
+      if (!sp || !comment) return;
+
+      sp.latestReview = comment;
+      sp.reviewsCount += 1;
+      renderActiveFeatureContent();
+      showToast('Review Published', `Thank you for reviewing ${sp.name}!`, 'success');
+    }
+
+    // -------------------------------------------------------------------------
+    // FEATURE 5: SOCIETY BILLS
+    // - Society Admin: Complete Paid vs Unpaid People List + 1-click Mark Paid / Remind
+    // - Resident User (Strict Privacy): Sees ONLY their own personal bill & Pay Now button
+    // -------------------------------------------------------------------------
+    function buildBillsFeatureHTML() {
+      const isAdmin = appState.role === 'admin';
+
+      if (isAdmin) {
+        const paidCount = appState.bills.filter((b) => b.status === 'Paid').length;
+        const unpaidCount = appState.bills.filter((b) => b.status === 'Unpaid').length;
+        const filter = appState.activeBillFilter;
+
+        const filteredBills = appState.bills.filter((b) =>
+          filter === 'All' ? true : b.status === filter
+        );
+
+        const rows = filteredBills
+          .map(
+            (b) => `
+            <div class="bg-white/85 rounded-2xl p-4 border border-white shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-display font-bold text-sm text-slate-900">${escapeHtml(b.residentName)}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                    b.status === 'Paid'
+                      ? 'bg-emerald-100 text-emerald-800'
+                      : 'bg-rose-100 text-rose-700'
+                  }">
+                    ${b.status === 'Paid' ? '✓ Paid' : '⏳ Unpaid'}
+                  </span>
+                </div>
+                <p class="text-xs text-slate-600 mt-0.5">
+                  <strong>Address:</strong> ${escapeHtml(b.address)} • <strong>NIC:</strong> ${escapeHtml(b.nic)}
+                </p>
+                <p class="text-[11px] text-slate-500">
+                  Billing Period: ${escapeHtml(b.month)} • Due: ${escapeHtml(b.dueDate)}
+                </p>
+              </div>
+
+              <div class="flex items-center gap-3 shrink-0">
+                <span class="font-display font-extrabold text-base text-slate-900">${escapeHtml(b.amount)}</span>
+                ${
+                  b.status === 'Unpaid'
+                    ? `<button onclick="adminMarkBillPaid('${b.id}')" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                        Mark Paid
+                      </button>
+                      <button onclick="adminRemindBill('${escapeHtml(b.residentName)}')" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition">
+                        Remind
+                      </button>`
+                    : `<span class="text-xs font-bold text-emerald-700">Receipt Cleared</span>`
+                }
+              </div>
+            </div>
+          `
+          )
+          .join('');
+
+        return `
+          <div class="glass-panel rounded-3xl p-5 sm:p-7 space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200/70">
+              <div>
+                <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">
+                  🛡️ Society Admin Billing Ledger
+                </span>
+                <h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 mt-2">
+                  Society Maintenance Bills — Paid & Unpaid People List
+                </h2>
+                <p class="text-xs text-slate-600">
+                  Monitor which residents have cleared their monthly society dues and who still has a pending balance.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap gap-2.5">
+                <div class="bg-white/90 rounded-2xl px-4 py-2 text-center border border-white">
+                  <div class="font-display font-extrabold text-base text-slate-900">${appState.bills.length}</div>
+                  <div class="text-[10px] font-bold text-slate-500 uppercase">Total</div>
+                </div>
+                <div class="bg-emerald-50 rounded-2xl px-4 py-2 text-center border border-emerald-100">
+                  <div class="font-display font-extrabold text-base text-emerald-700">${paidCount}</div>
+                  <div class="text-[10px] font-bold text-emerald-700 uppercase">Paid</div>
+                </div>
+                <div class="bg-rose-50 rounded-2xl px-4 py-2 text-center border border-rose-100">
+                  <div class="font-display font-extrabold text-base text-rose-700">${unpaidCount}</div>
+                  <div class="text-[10px] font-bold text-rose-700 uppercase">Unpaid</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="flex items-center gap-2">
+              ${['All', 'Paid', 'Unpaid']
+                .map(
+                  (f) => `
+                  <button
+                    onclick="setBillFilter('${f}')"
+                    class="px-4 py-1.5 rounded-full text-xs font-bold transition ${
+                      filter === f
+                        ? 'bg-gradient-to-r from-[#8db9f0] to-[#6395ec] text-white shadow-sm'
+                        : 'bg-white/80 text-slate-700 hover:bg-[#e9e8f8]'
+                    }"
+                  >
+                    ${f} Bills
+                  </button>
+                `
+                )
+                .join('')}
+            </div>
+
+            <div class="space-y-3">${rows}</div>
+          </div>
+        `;
+      }
+
+      // RESIDENT USER MODE: Strict Privacy — Only shows current user's own personal Society Bill!
+      const myBill =
+        appState.bills.find((b) => b.userId === appState.currentUser.id) || appState.bills[0];
+
+      return `
+        <div class="max-w-2xl mx-auto glass-panel rounded-3xl p-6 sm:p-8 space-y-6">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+              🔒 Personal Billing Statement
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold ${
+              myBill.status === 'Paid' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+            }">
+              Status: ${escapeHtml(myBill.status)}
+            </span>
+          </div>
+
+          <div>
+            <h2 class="font-display font-extrabold text-2xl text-slate-900">My Society Maintenance Bill</h2>
+            <p class="text-xs text-slate-600 mt-1">
+              Privacy Protected: Only your personal household billing details are visible here.
+            </p>
+          </div>
+
+          <div class="bg-white/85 rounded-2xl p-5 border border-white space-y-3 text-sm">
+            <div class="flex justify-between py-1.5 border-b border-slate-100">
+              <span class="text-slate-500">Resident Name</span>
+              <span class="font-bold text-slate-900">${escapeHtml(myBill.residentName)}</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-slate-100">
+              <span class="text-slate-500">House Address</span>
+              <span class="font-bold text-slate-900">${escapeHtml(myBill.address)}</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-slate-100">
+              <span class="text-slate-500">Billing Month</span>
+              <span class="font-bold text-slate-900">${escapeHtml(myBill.month)}</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-slate-100">
+              <span class="text-slate-500">Due Date</span>
+              <span class="font-bold text-slate-900">${escapeHtml(myBill.dueDate)}</span>
+            </div>
+            <div class="flex justify-between pt-2 text-base">
+              <span class="font-display font-bold text-slate-800">Total Payable Amount</span>
+              <span class="font-display font-extrabold text-xl text-[#4675dc]">${escapeHtml(myBill.amount)}</span>
+            </div>
+          </div>
+
+          ${
+            myBill.status === 'Unpaid'
+              ? `<button onclick="residentPayOwnBill('${myBill.id}')" class="btn-premium w-full py-3.5 rounded-xl font-display font-bold text-sm">
+                  Pay Society Bill Now (${escapeHtml(myBill.amount)})
+                </button>`
+              : `<div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-center text-xs font-bold text-emerald-800">
+                  ✓ Your ${escapeHtml(myBill.month)} Society Bill is Paid in Full. Thank you!
+                </div>`
+          }
+        </div>
+      `;
+    }
+
+    function setBillFilter(filterVal) {
+      appState.activeBillFilter = filterVal;
+      renderActiveFeatureContent();
+    }
+
+    function adminMarkBillPaid(billId) {
+      const bill = appState.bills.find((b) => b.id === billId);
+      if (!bill) return;
+      bill.status = 'Paid';
+      renderActiveFeatureContent();
+      showToast('Bill Updated', `${bill.residentName}'s bill marked as Paid.`, 'success');
+    }
+
+    function adminRemindBill(residentName) {
+      showToast('Payment Reminder Sent', `Automated SMS & app reminder sent to ${residentName}.`, 'info');
+    }
+
+    function residentPayOwnBill(billId) {
+      const bill = appState.bills.find((b) => b.id === billId);
+      if (!bill) return;
+      bill.status = 'Paid';
+      renderActiveFeatureContent();
+      showToast('Payment Successful', `Your ${bill.month} society bill (${bill.amount}) is now Paid!`, 'success');
+    }
+
+    // =========================================================================
+    // 9. INITIALIZE APPLICATION ON LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderNotifications();
+      renderLandingFeedbackWall();
+      syncRoleAndSessionUI();
+    });
+  </script>
+</body>
+</html>
